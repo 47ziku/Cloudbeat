@@ -1,0 +1,569 @@
+
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#101014">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>CloudBeat</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+
+    :root {
+
+      color-scheme: dark;
+
+      --bg: #101014;
+
+      --panel: #1b1b22;
+
+      --muted: #a4a4b0;
+
+      --orange: #ff6b24;
+
+      --white: #f7f7fa;
+
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      min-height: 100vh;
+
+      background: var(--bg);
+
+      color: var(--white);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
+
+    }
+
+    header {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 11px;
+
+      padding: 25px 0 28px;
+
+    }
+
+    .logo {
+
+      width: 43px;
+
+      height: 43px;
+
+      border-radius: 14px;
+
+      display: grid;
+
+      place-items: center;
+
+      background: var(--orange);
+
+      color: #17120f;
+
+      font-size: 23px;
+
+      font-weight: 900;
+
+    }
+
+    h1 { font-size: 25px; margin: 0; letter-spacing: -1px; }
+
+    header p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+    .intro { margin: 5px 0 22px; }
+
+    .intro h2 { font-size: 23px; margin: 0 0 7px; }
+
+    .intro p { color: var(--muted); margin: 0; line-height: 1.5; font-size: 14px; }
+
+    .panel {
+
+      background: var(--panel);
+
+      border: 1px solid #2b2b34;
+
+      border-radius: 19px;
+
+      padding: 17px;
+
+      margin-bottom: 17px;
+
+    }
+
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+
+    input {
+
+      width: 100%;
+
+      background: #101014;
+
+      border: 1px solid #393943;
+
+      border-radius: 12px;
+
+      padding: 15px 13px;
+
+      color: white;
+
+      font-size: 14px;
+
+      outline: none;
+
+    }
+
+    input:focus { border-color: var(--orange); }
+
+    button {
+
+      border: 0;
+
+      border-radius: 12px;
+
+      padding: 14px 16px;
+
+      background: var(--orange);
+
+      color: #17120f;
+
+      font-size: 14px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+    }
+
+    .main-button { width: 100%; margin-top: 11px; }
+
+    .section-title {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin: 24px 2px 12px;
+
+    }
+
+    .section-title h2 { font-size: 17px; margin: 0; }
+
+    .section-title span { color: var(--muted); font-size: 12px; }
+
+    #player {
+
+      display: none;
+
+      overflow: hidden;
+
+      border-radius: 15px;
+
+      background: #101014;
+
+      margin-top: 15px;
+
+    }
+
+    iframe { display: block; width: 100%; border: 0; }
+
+    #status { color: var(--muted); font-size: 12px; margin: 11px 2px 0; }
+
+    .track {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 13px 0;
+
+      border-bottom: 1px solid #303039;
+
+    }
+
+    .track:last-child { border-bottom: 0; }
+
+    .track-icon {
+
+      width: 42px;
+
+      height: 42px;
+
+      border-radius: 12px;
+
+      background: #30231e;
+
+      color: var(--orange);
+
+      display: grid;
+
+      place-items: center;
+
+      font-size: 18px;
+
+      flex-shrink: 0;
+
+    }
+
+    .track-info { flex: 1; min-width: 0; }
+
+    .track-info strong {
+
+      display: block;
+
+      font-size: 13px;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+      white-space: nowrap;
+
+    }
+
+    .track-info small { color: var(--muted); font-size: 11px; }
+
+    .track-actions { display: flex; gap: 7px; }
+
+    .small-button {
+
+      padding: 9px 10px;
+
+      font-size: 12px;
+
+      background: #34343e;
+
+      color: white;
+
+    }
+
+    .empty {
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+      text-align: center;
+
+      padding: 22px 5px;
+
+      line-height: 1.5;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      color: #777783;
+
+      font-size: 11px;
+
+      padding: 20px 0 28px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">C</div>
+
+    <div>
+
+      <h1>CloudBeat</h1>
+
+      <p>TU MÚSICA, A TU MANERA</p>
+
+    </div>
+
+  </header>
+
+  <section class="intro">
+
+    <h2>¿Qué quieres escuchar?</h2>
+
+    <p>Añade una canción o una lista de SoundCloud y empieza a escuchar.</p>
+
+  </section>
+
+  <section class="panel">
+
+    <label for="soundcloudUrl">Enlace de SoundCloud</label>
+
+    <input id="soundcloudUrl" type="url" placeholder="Pega aquí el enlace de una canción o lista">
+
+    <button class="main-button" id="loadButton">▶ Reproducir en CloudBeat</button>
+
+    <p id="status">Pega un enlace de SoundCloud para comenzar.</p>
+
+    <div id="player"></div>
+
+  </section>
+
+  <div class="section-title">
+
+    <h2>Mi biblioteca</h2>
+
+    <span id="trackCount">0 guardados</span>
+
+  </div>
+
+  <section class="panel">
+
+    <div id="library">
+
+      <div class="empty">Todavía no tienes canciones guardadas.<br>Añade tu primer enlace para crear tu biblioteca.</div>
+
+    </div>
+
+  </section>
+
+  <footer>CloudBeat · Reproductor para SoundCloud</footer>
+
+  <script>
+
+    const urlInput = document.getElementById("soundcloudUrl");
+
+    const player = document.getElementById("player");
+
+    const statusText = document.getElementById("status");
+
+    const library = document.getElementById("library");
+
+    const trackCount = document.getElementById("trackCount");
+
+    const loadButton = document.getElementById("loadButton");
+
+    let tracks = [];
+
+    try {
+
+      tracks = JSON.parse(localStorage.getItem("cloudbeat-library") || "[]");
+
+      if (!Array.isArray(tracks)) tracks = [];
+
+    } catch (error) {
+
+      tracks = [];
+
+    }
+
+    function validSoundCloudUrl(value) {
+
+      try {
+
+        const url = new URL(value);
+
+        return url.protocol === "https:" &&
+
+          (url.hostname === "soundcloud.com" ||
+
+           url.hostname.endsWith(".soundcloud.com"));
+
+      } catch (error) {
+
+        return false;
+
+      }
+
+    }
+
+    function playTrack(url, save = true) {
+
+      if (!validSoundCloudUrl(url)) {
+
+        statusText.textContent = "Introduce un enlace válido de SoundCloud.";
+
+        return;
+
+      }
+
+      urlInput.value = url;
+
+      player.style.display = "block";
+
+      player.innerHTML = "";
+
+      const frame = document.createElement("iframe");
+
+      frame.title = "Reproductor de SoundCloud";
+
+      frame.height = "166";
+
+      frame.allow = "autoplay";
+
+      frame.scrolling = "no";
+
+      frame.src = "https://w.soundcloud.com/player/?" +
+
+        "url=" + encodeURIComponent(url) +
+
+        "&color=%23ff6b24&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&visual=true";
+
+      player.appendChild(frame);
+
+      statusText.textContent = "Cargando SoundCloud…";
+
+      if (save && !tracks.some(item => item.url === url)) {
+
+        tracks.unshift({ url });
+
+        saveLibrary();
+
+      }
+
+    }
+
+    function saveLibrary() {
+
+      localStorage.setItem("cloudbeat-library", JSON.stringify(tracks));
+
+      renderLibrary();
+
+    }
+
+    function renderLibrary() {
+
+      trackCount.textContent = tracks.length +
+
+        (tracks.length === 1 ? " guardado" : " guardados");
+
+      library.innerHTML = "";
+
+      if (tracks.length === 0) {
+
+        library.innerHTML =
+
+          '<div class="empty">Todavía no tienes canciones guardadas.<br>Añade tu primer enlace para crear tu biblioteca.</div>';
+
+        return;
+
+      }
+
+      tracks.forEach((track, index) => {
+
+        const row = document.createElement("div");
+
+        row.className = "track";
+
+        const icon = document.createElement("div");
+
+        icon.className = "track-icon";
+
+        icon.textContent = "♫";
+
+        const info = document.createElement("div");
+
+        info.className = "track-info";
+
+        const name = document.createElement("strong");
+
+        name.textContent = track.url.replace(/^https:\/\/(www\.)?soundcloud\.com\//, "");
+
+        const subtitle = document.createElement("small");
+
+        subtitle.textContent = "SoundCloud";
+
+        info.append(name, subtitle);
+
+        const actions = document.createElement("div");
+
+        actions.className = "track-actions";
+
+        const play = document.createElement("button");
+
+        play.className = "small-button";
+
+        play.textContent = "▶";
+
+        play.setAttribute("aria-label", "Reproducir");
+
+        play.addEventListener("click", () => playTrack(track.url, false));
+
+        const remove = document.createElement("button");
+
+        remove.className = "small-button";
+
+        remove.textContent = "×";
+
+        remove.setAttribute("aria-label", "Eliminar");
+
+        remove.addEventListener("click", () => {
+
+          tracks.splice(index, 1);
+
+          saveLibrary();
+
+        });
+
+        actions.append(play, remove);
+
+        row.append(icon, info, actions);
+
+        library.appendChild(row);
+
+      });
+
+    }
+
+    loadButton.addEventListener("click", () => {
+
+      playTrack(urlInput.value.trim());
+
+    });
+
+    urlInput.addEventListener("keydown", event => {
+
+      if (event.key === "Enter") playTrack(urlInput.value.trim());
+
+    });
+
+    renderLibrary();
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+
+      window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
