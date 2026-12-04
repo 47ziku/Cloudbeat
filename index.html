@@ -380,7 +380,49 @@
 
     }
 
-    function validSoundCloudUrl(value) {
+    
+
+function cleanSoundCloudUrl(value) {
+
+  try {
+
+    const url = new URL(value.trim());
+
+    const allowedHosts = [
+
+      "soundcloud.com",
+
+      "www.soundcloud.com",
+
+      "m.soundcloud.com"
+
+    ];
+
+    if (
+
+      url.protocol !== "https:" ||
+
+      !allowedHosts.includes(url.hostname.toLowerCase())
+
+    ) {
+
+      return null;
+
+    }
+
+    const path = url.pathname.replace(/\/+$/, "");
+
+    if (!path || path === "/") return null;
+
+    return "https://soundcloud.com" + path;
+
+  } catch (error) {
+
+    return null;
+
+  }
+
+}
 
       try {
 
@@ -402,7 +444,9 @@
 
     function playTrack(url, save = true) {
 
-      if (!validSoundCloudUrl(url)) {
+      url = cleanSoundCloudUrl(url);
+
+if (!url) {
 
         statusText.textContent = "Introduce un enlace válido de SoundCloud.";
 
