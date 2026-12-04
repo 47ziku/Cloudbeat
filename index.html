@@ -424,24 +424,6 @@ function cleanSoundCloudUrl(value) {
 
 }
 
-      try {
-
-        const url = new URL(value);
-
-        return url.protocol === "https:" &&
-
-          (url.hostname === "soundcloud.com" ||
-
-           url.hostname.endsWith(".soundcloud.com"));
-
-      } catch (error) {
-
-        return false;
-
-      }
-
-    }
-
     function playTrack(url, save = true) {
 
       url = cleanSoundCloudUrl(url);
