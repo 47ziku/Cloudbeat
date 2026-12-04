@@ -1,0 +1,165 @@
+
+
+const ALLOWED_ORIGIN = "https://47ziku.github.io";
+
+export default {
+
+  async fetch(request, env) {
+
+    const origin = request.headers.get("Origin");
+
+    const corsHeaders = {
+
+      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+
+      "Access-Control-Allow-Headers": "Content-Type",
+
+      "Vary": "Origin"
+
+    };
+
+    if (origin !== ALLOWED_ORIGIN) {
+
+      return new Response("Origen no autorizado", { status: 403 });
+
+    }
+
+    if (request.method === "OPTIONS") {
+
+      return new Response(null, { headers: corsHeaders });
+
+    }
+
+    const url = new URL(request.url);
+
+    if (url.pathname !== "/search") {
+
+      return new Response("CloudBeat YouTube API activa", {
+
+        headers: corsHeaders
+
+      });
+
+    }
+
+    if (request.method !== "GET") {
+
+      return new Response("Método no permitido", {
+
+        status: 405,
+
+        headers: corsHeaders
+
+      });
+
+    }
+
+    const query = (url.searchParams.get("q") || "").trim();
+
+    if (query.length < 2 || query.length > 100) {
+
+      return Response.json(
+
+        { error: "Introduce una búsqueda de entre 2 y 100 caracteres" },
+
+        { status: 400, headers: corsHeaders }
+
+      );
+
+    }
+
+    if (!env.YOUTUBE_API_KEY) {
+
+      return Response.json(
+
+        { error: "Falta configurar la clave de YouTube" },
+
+        { status: 500, headers: corsHeaders }
+
+      );
+
+    }
+
+    const youtubeUrl = new URL(
+
+      "https://www.googleapis.com/youtube/v3/search"
+
+    );
+
+    youtubeUrl.search = new URLSearchParams({
+
+      part: "snippet",
+
+      type: "video",
+
+      videoCategoryId: "10",
+
+      maxResults: "10",
+
+      q: query,
+
+      key: env.YOUTUBE_API_KEY
+
+    }).toString();
+
+    try {
+
+      const response = await fetch(youtubeUrl);
+
+      const data = await response.json();
+
+      if (!response.ok) {
+
+        return Response.json(
+
+          { error: "No se pudo completar la búsqueda en YouTube" },
+
+          { status: 502, headers: corsHeaders }
+
+        );
+
+      }
+
+      const results = (data.items || [])
+
+        .filter(item => item.id?.videoId)
+
+        .map(item => ({
+
+          videoId: item.id.videoId,
+
+          title: item.snippet.title,
+
+          artist: item.snippet.channelTitle,
+
+          thumbnail: item.snippet.thumbnails?.medium?.url ||
+
+                     item.snippet.thumbnails?.default?.url || ""
+
+        }));
+
+      return Response.json(
+
+        { results },
+
+        { headers: corsHeaders }
+
+      );
+
+    } catch (error) {
+
+      return Response.json(
+
+        { error: "Error al conectar con YouTube" },
+
+        { status: 500, headers: corsHeaders }
+
+      );
+
+    }
+
+  }
+
+};
