@@ -54,18 +54,6 @@
 
     }
 
-    body.player-active {
-
-      padding-top: calc(env(safe-area-inset-top) + 245px);
-
-    }
-
-    html {
-
-      scroll-padding-top: 245px;
-
-    }
-
     header {
 
       display: flex;
@@ -304,29 +292,29 @@
 
     #stickyPlayer {
 
-  position: fixed;
+  position: sticky;
 
-top: env(safe-area-inset-top);
+  top: 0;
 
-left: 18px;
+  left: 18px;
 
-right: 18px;
-      
-      z-index: 1000;
+  right: 18px;
 
-      display: none;
+  z-index: 1000;
 
-      background: var(--bg);
+  display: none;
 
-      padding: 8px 0;
+  background: var(--bg);
 
-    }
+  padding: env(safe-area-inset-top) 0 8px;
 
-    #stickyPlayer.active {
+}
 
-      display: block;
+#stickyPlayer.active {
 
-    }
+  display: block;
+
+}
 
     #stickyPlayer #player,
 
