@@ -294,13 +294,11 @@
 
     #stickyPlayer {
 
-  position: fixed;
+  position: -webkit-sticky;
+
+position: sticky;
 
 top: env(safe-area-inset-top);
-
-left: 18px;
-
-right: 18px;
       
       z-index: 1000;
 
@@ -340,11 +338,11 @@ right: 18px;
   
 <body>
 
-  <header>
-
-    <div id="stickyPlayer" class="sticky-player">
+<div id="stickyPlayer" class="sticky-player">
 
   </div>
+  
+  <header>
 
     <div class="logo">C</div>
 
