@@ -52,7 +52,17 @@
 
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-      padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
+      html:has(#stickyPlayer.active) {
+
+  scroll-padding-top: 245px;
+
+}
+
+body:has(#stickyPlayer.active) {
+
+  padding-top: calc(env(safe-area-inset-top) + 245px);
+
+}
 
     }
 
