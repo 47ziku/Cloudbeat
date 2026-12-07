@@ -523,6 +523,8 @@ if (!url) {
 
       stickyPlayer.classList.add("active");
 
+      document.body.classList.add("player-active");
+
       stickyPlayer.appendChild(player);
       
       player.style.display = "block";
@@ -809,6 +811,8 @@ if (!url) {
             stickyPlayer.innerHTML = "";
 
             stickyPlayer.classList.add("active");
+
+            document.body.classList.add("player-active");
 
             stickyPlayer.appendChild(youtubePlayer);
 
