@@ -50,9 +50,19 @@
 
       color: var(--white);
 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-      body.player-active {
+    }
+
+    body.player-active {
+
+      padding-top: calc(env(safe-area-inset-top) + 245px);
+
+    }
+
+    html {
+
+      scroll-padding-top: 245px;
 
     }
 
