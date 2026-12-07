@@ -294,9 +294,11 @@
 
     #stickyPlayer {
 
-      position: sticky;
+  position: -webkit-sticky;
 
-      top: 0;
+  position: sticky;
+
+  top: env(safe-area-inset-top);
 
       z-index: 1000;
 
