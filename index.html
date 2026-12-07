@@ -289,11 +289,55 @@
       padding: 20px 0 28px;
 
     }
+    
+    /* REPRODUCTOR FIJO EN LA PARTE SUPERIOR */
 
+    #stickyPlayer {
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 1000;
+
+      display: none;
+
+      background: var(--bg);
+
+      padding: 8px 0;
+
+    }
+
+    #stickyPlayer.active {
+
+      display: block;
+
+    }
+
+    #stickyPlayer #player,
+
+    #stickyPlayer #youtubePlayer {
+
+      background: var(--panel);
+
+      border: 1px solid #2b2b34;
+
+      border-radius: 15px;
+
+      overflow: hidden;
+
+      margin: 0;
+
+    }
+    
   </style>
 
 </head>
 
+  <div id="stickyPlayer" class="sticky-player">
+
+  </div>
+  
 <body>
 
   <header>
@@ -387,7 +431,8 @@
     const trackCount = document.getElementById("trackCount");
 
     const loadButton = document.getElementById("loadButton");
-
+const stickyPlayer = document.getElementById("stickyPlayer");
+    
     let tracks = [];
 
     try {
@@ -460,6 +505,12 @@ if (!url) {
 
       urlInput.value = url;
 
+      stickyPlayer.innerHTML = "";
+
+      stickyPlayer.classList.add("active");
+
+      stickyPlayer.appendChild(player);
+      
       player.style.display = "block";
 
       player.innerHTML = "";
@@ -741,7 +792,11 @@ if (!url) {
 
             youtubePlayer.appendChild(frame);
 
-            youtubePlayer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            stickyPlayer.innerHTML = "";
+
+            stickyPlayer.classList.add("active");
+
+            stickyPlayer.appendChild(youtubePlayer);
 
           });
 
