@@ -912,6 +912,76 @@ function cleanSoundCloudUrl(value) {
 
 }
 
+    
+
+// API OFICIAL DE SOUNDCLOUD PARA DETECTAR EL FINAL
+
+let soundCloudWidgetApiPromise = null;
+
+let activePlaylistPlaybackToken = 0;
+
+function loadSoundCloudWidgetApi() {
+
+  if (window.SC && window.SC.Widget) {
+
+    return Promise.resolve();
+
+  }
+
+  if (soundCloudWidgetApiPromise) {
+
+    return soundCloudWidgetApiPromise;
+
+  }
+
+  soundCloudWidgetApiPromise = new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    script.src = "https://w.soundcloud.com/player/api.js";
+
+    script.onload = () => {
+
+      if (window.SC && window.SC.Widget) {
+
+        resolve();
+
+      } else {
+
+        reject(new Error("No se pudo activar SoundCloud."));
+
+      }
+
+    };
+
+    script.onerror = () => {
+
+      reject(new Error("No se pudo cargar la API de SoundCloud."));
+
+    };
+
+    document.head.appendChild(script);
+
+  });
+
+  return soundCloudWidgetApiPromise;
+
+}
+
+function handlePlaylistTrackEnded() {
+
+  if (repeatMode === "one") {
+
+    playPlaylistTrack(currentTrackIndex);
+
+  } else {
+
+    nextPlaylistTrack();
+
+  }
+
+}
+
     async function playTrack(url, save = false) {
 
       const originalUrl = url.trim();
