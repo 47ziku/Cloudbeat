@@ -1130,15 +1130,7 @@ function playYouTubePlaylistTrack(videoId) {
 
     : null;
 
-  if (!track) {
-
-    alert("No hay ninguna canción de una playlist preparada.");
-
-    return;
-
-  }
-
-  if (track.type === "youtube") {
+  if (track && track.type === "youtube") {
 
     if (
 
@@ -1160,21 +1152,18 @@ function playYouTubePlaylistTrack(videoId) {
 
   }
 
-  if (track.type === "soundcloud") {
+  if (!activeSoundCloudWidget) {
 
-    if (activeSoundCloudWidget) {
+    alert("No hay una canción de SoundCloud preparada.");
 
-      activeSoundCloudWidget.play();
-
-    } else {
-
-      alert("No hay una canción de SoundCloud preparada.");
-
-    }
+    return;
 
   }
 
+  activeSoundCloudWidget.play();
+
 }
+    
     async function playTrack(url, save = false, fromPlaylist = false) {
 
       const originalUrl = url.trim();
