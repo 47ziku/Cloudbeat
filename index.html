@@ -982,7 +982,7 @@ function handlePlaylistTrackEnded() {
 
 }
 
-    async function playTrack(url, save = false) {
+    async function playTrack(url, save = false, fromPlaylist = false) {
 
       const originalUrl = url.trim();
 
@@ -1077,6 +1077,52 @@ function handlePlaylistTrackEnded() {
         "&visual=false";
 
       player.appendChild(frame);
+
+      
+
+if (fromPlaylist) {
+
+  const playbackToken = activePlaylistPlaybackToken;
+
+  try {
+
+    await loadSoundCloudWidgetApi();
+
+    if (playbackToken !== activePlaylistPlaybackToken) {
+
+      return;
+
+    }
+
+    const widget = window.SC.Widget(frame);
+
+    widget.bind(
+
+      window.SC.Widget.Events.FINISH,
+
+      () => {
+
+        if (playbackToken !== activePlaylistPlaybackToken) {
+
+          return;
+
+        }
+
+        handlePlaylistTrackEnded();
+
+      }
+
+    );
+
+  } catch (error) {
+
+    statusText.textContent =
+
+      "SoundCloud no ha podido activar el avance automático.";
+
+  }
+
+}
 
       statusText.textContent = "Cargando SoundCloud…";
 
@@ -1619,6 +1665,8 @@ function playPlaylistTrack(index) {
 
   const track = playlist.tracks[index];
 
+  activePlaylistPlaybackToken++;
+
   currentPlaylistId = playlist.id;
 
   currentTrackIndex = index;
@@ -1639,7 +1687,7 @@ function playPlaylistTrack(index) {
 
   if (track.type === "soundcloud" && track.url) {
 
-    playTrack(track.url, false);
+    playTrack(track.url, false, true);
 
     return;
 
