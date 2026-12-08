@@ -928,6 +928,52 @@ let activePlaylistPlaybackToken = 0;
 
     let activeSoundCloudWidget = null;
 
+    // API OFICIAL DE YOUTUBE
+
+let youtubeIframeApiPromise = null;
+
+let activeYouTubePlayer = null;
+
+function loadYouTubeIframeApi() {
+
+  if (window.YT && window.YT.Player) {
+
+    return Promise.resolve();
+
+  }
+
+  if (youtubeIframeApiPromise) {
+
+    return youtubeIframeApiPromise;
+
+  }
+
+  youtubeIframeApiPromise = new Promise((resolve, reject) => {
+
+    window.onYouTubeIframeAPIReady = () => {
+
+      resolve();
+
+    };
+
+    const script = document.createElement("script");
+
+    script.src = "https://www.youtube.com/iframe_api";
+
+    script.onerror = () => {
+
+      reject(new Error("No se pudo cargar la API de YouTube."));
+
+    };
+
+    document.head.appendChild(script);
+
+  });
+
+  return youtubeIframeApiPromise;
+
+}
+
 function loadSoundCloudWidgetApi() {
 
   if (window.SC && window.SC.Widget) {
