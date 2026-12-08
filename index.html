@@ -1324,7 +1324,9 @@ if (fromPlaylist) {
 
     await loadSoundCloudWidgetApi();
 
-    if (widget !== activeSoundCloudWidget) return;
+    if (playbackToken !== activePlaylistPlaybackToken) {
+
+      return;
 
     }
 
@@ -1339,8 +1341,6 @@ if (fromPlaylist) {
       () => {
 
         if (widget !== activeSoundCloudWidget) return;
-
-        }
 
         activeSoundCloudWidgetReady = true;
 
@@ -1384,11 +1384,7 @@ if (fromPlaylist) {
 
       () => {
 
-        if (playbackToken !== activePlaylistPlaybackToken) {
-
-          return;
-
-        }
+        if (widget !== activeSoundCloudWidget) return;
 
         handlePlaylistTrackEnded();
 
