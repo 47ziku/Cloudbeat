@@ -336,13 +336,11 @@
 
 </head>
   
+
+
 <body>
 
-<div id="stickyPlayer" class="sticky-player">
-
-  </div>
-  
-  <header>
+  <header id="appHeader">
 
     <div class="logo">C</div>
 
@@ -356,72 +354,152 @@
 
   </header>
 
-  <section class="intro">
+  <div id="stickyPlayer" class="sticky-player"></div>
 
-    <h2>¿Qué quieres escuchar?</h2>
+  <main id="appMain">
 
-    <p>Añade una canción o una lista de SoundCloud y empieza a escuchar.</p>
+    <!-- PESTAÑA YOUTUBE -->
 
-  </section>
+    <section id="tab-youtube" class="tab-panel active">
 
-  <section class="panel">
+      <section class="intro">
 
-    <label for="soundcloudUrl">Enlace de SoundCloud</label>
+        <h2>YouTube</h2>
 
-    <input id="soundcloudUrl" type="url" placeholder="Pega aquí el enlace de una canción o lista">
+        <p>Busca música y reproduce tus canciones favoritas.</p>
 
-    <button class="main-button" id="loadButton">▶ Reproducir en CloudBeat</button>
+      </section>
 
-    <p id="status">Pega un enlace de SoundCloud para comenzar.</p>
+      <section class="panel">
 
-    <div id="player"></div>
+        <label for="youtubeSearch">Buscar música en YouTube</label>
 
-  </section>
+        <input id="youtubeSearch" type="search"
 
-    <section class="panel">
+          placeholder="Canción, artista o grupo">
 
-    <label for="youtubeSearch">Buscar música en YouTube</label>
+        <button class="main-button" id="youtubeSearchButton">
 
-    <input id="youtubeSearch" type="search"
+          🔎 Buscar canciones
 
-      placeholder="Canción, artista o grupo">
+        </button>
 
-    <button class="main-button" id="youtubeSearchButton">
+        <p id="youtubeStatus">Busca música y reproduce los resultados aquí.</p>
 
-      🔎 Buscar canciones
+        <div id="youtubeResults"></div>
+
+        <div id="youtubePlayer"></div>
+
+      </section>
+
+    </section>
+
+    <!-- PESTAÑA SOUNDCLOUD -->
+
+    <section id="tab-soundcloud" class="tab-panel">
+
+      <section class="intro">
+
+        <h2>SoundCloud</h2>
+
+        <p>Reproduce canciones y listas de SoundCloud.</p>
+
+      </section>
+
+      <section class="panel">
+
+        <label for="soundcloudUrl">Enlace de SoundCloud</label>
+
+        <input id="soundcloudUrl" type="url"
+
+          placeholder="Pega aquí el enlace de una canción o lista">
+
+        <button class="main-button" id="loadButton">
+
+          ▶ Reproducir en CloudBeat
+
+        </button>
+
+        <p id="status">Pega un enlace de SoundCloud para comenzar.</p>
+
+        <div id="player"></div>
+
+      </section>
+
+    </section>
+
+    <!-- PESTAÑA BIBLIOTECA -->
+
+    <section id="tab-library" class="tab-panel">
+
+      <section class="intro">
+
+        <h2>Mi biblioteca</h2>
+
+        <p>Tus canciones guardadas.</p>
+
+      </section>
+
+      <div class="section-title">
+
+        <h2>Canciones guardadas</h2>
+
+        <span id="trackCount">0 guardados</span>
+
+      </div>
+
+      <section class="panel">
+
+        <div id="library">
+
+          <div class="empty">
+
+            Todavía no tienes canciones guardadas.
+
+            Añade tu primer enlace para crear tu biblioteca.
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+
+  <nav id="bottomNav">
+
+    <button class="nav-button active" data-tab="youtube">
+
+      <span>▶</span>
+
+      <small>YouTube</small>
 
     </button>
 
-    <p id="youtubeStatus">Busca música y reproduce los resultados aquí.</p>
+    <button class="nav-button" data-tab="soundcloud">
 
-    <div id="youtubeResults"></div>
+      <span>☁</span>
 
-    <div id="youtubePlayer"></div>
+      <small>SoundCloud</small>
 
-  </section>
+    </button>
 
-  <div class="section-title">
+    <button class="nav-button" data-tab="library">
 
-    <h2>Mi biblioteca</h2>
+      <span>♫</span>
 
-    <span id="trackCount">0 guardados</span>
+      <small>Biblioteca</small>
 
-  </div>
+    </button>
 
-  <section class="panel">
-
-    <div id="library">
-
-      <div class="empty">Todavía no tienes canciones guardadas.<br>Añade tu primer enlace para crear tu biblioteca.</div>
-
-    </div>
-
-  </section>
-
-  <footer>CloudBeat · Reproductor para SoundCloud</footer>
+  </nav>
 
   <script>
-
+  
     const urlInput = document.getElementById("soundcloudUrl");
 
     const player = document.getElementById("player");
