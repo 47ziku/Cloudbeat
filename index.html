@@ -1266,6 +1266,10 @@ function playYouTubePlaylistTrack(videoId) {
 
 if (fromPlaylist) {
 
+  activeSoundCloudWidget = null;
+
+  activeSoundCloudWidgetReady = false;
+
   const playbackToken = activePlaylistPlaybackToken;
 
   try {
@@ -1280,7 +1284,27 @@ if (fromPlaylist) {
 
     const widget = window.SC.Widget(frame);
 
-activeSoundCloudWidget = widget;
+    activeSoundCloudWidget = widget;
+
+    widget.bind(
+
+      window.SC.Widget.Events.READY,
+
+      () => {
+
+        if (playbackToken !== activePlaylistPlaybackToken) {
+
+          return;
+
+        }
+
+        activeSoundCloudWidgetReady = true;
+
+        statusText.textContent = "SoundCloud preparado.";
+
+      }
+
+    );
 
     widget.bind(
 
