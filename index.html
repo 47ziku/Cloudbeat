@@ -1228,6 +1228,46 @@ function playYouTubePlaylistTrack(videoId) {
 
       urlInput.value = url;
 
+      if (fromPlaylist && activeSoundCloudWidget) {
+
+  activeSoundCloudWidgetReady = false;
+
+  const loadToken = activePlaylistPlaybackToken;
+
+  statusText.textContent = "Cargando siguiente canción…";
+
+  activeSoundCloudWidget.load(url, {
+
+    auto_play: true,
+
+    color: "#ff6b24",
+
+    hide_related: true,
+
+    show_comments: false,
+
+    show_user: true,
+
+    show_reposts: false,
+
+    visual: false,
+
+    callback: () => {
+
+      if (loadToken !== activePlaylistPlaybackToken) return;
+
+      activeSoundCloudWidgetReady = true;
+
+      statusText.textContent = "SoundCloud preparado.";
+
+    }
+
+  });
+
+  return;
+
+}
+
       stickyPlayer.innerHTML = "";
 
       stickyPlayer.classList.add("active");
@@ -1284,9 +1324,7 @@ if (fromPlaylist) {
 
     await loadSoundCloudWidgetApi();
 
-    if (playbackToken !== activePlaylistPlaybackToken) {
-
-      return;
+    if (widget !== activeSoundCloudWidget) return;
 
     }
 
@@ -1300,9 +1338,7 @@ if (fromPlaylist) {
 
       () => {
 
-        if (playbackToken !== activePlaylistPlaybackToken) {
-
-          return;
+        if (widget !== activeSoundCloudWidget) return;
 
         }
 
@@ -1320,7 +1356,7 @@ if (fromPlaylist) {
 
       () => {
 
-        if (playbackToken !== activePlaylistPlaybackToken) return;
+        if (widget !== activeSoundCloudWidget) return;
 
         statusText.textContent = "DIAGNÓSTICO: SoundCloud informa PLAY.";
 
@@ -1334,7 +1370,7 @@ if (fromPlaylist) {
 
       () => {
 
-        if (playbackToken !== activePlaylistPlaybackToken) return;
+        if (widget !== activeSoundCloudWidget) return;
 
         statusText.textContent = "DIAGNÓSTICO: SoundCloud informa PAUSE.";
 
