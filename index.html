@@ -602,27 +602,57 @@ body {
 
         <h2>Mi biblioteca</h2>
 
-        <p>Tus canciones guardadas.</p>
+        <p>Organiza tu música en playlists de YouTube y SoundCloud.</p>
 
       </section>
 
-      <div class="section-title">
+      <section class="panel">
 
-        <h2>Canciones guardadas</h2>
+        <div class="section-title">
 
-        <span id="trackCount">0 guardados</span>
+          <h2>Mis playlists</h2>
 
-      </div>
+          <span id="trackCount">0 canciones</span>
+
+        </div>
+
+        <label for="playlistNameInput">Crear una nueva playlist</label>
+
+        <input
+
+          id="playlistNameInput"
+
+          type="text"
+
+          placeholder="Nombre de la playlist"
+
+          maxlength="40"
+
+        >
+
+        <button class="main-button" id="createPlaylistButton">
+
+          ＋ Crear playlist
+
+        </button>
+
+        <div id="playlistsList"></div>
+
+      </section>
 
       <section class="panel">
+
+        <div class="section-title">
+
+          <h2 id="selectedPlaylistTitle">Mis canciones</h2>
+
+        </div>
 
         <div id="library">
 
           <div class="empty">
 
-            Todavía no tienes canciones guardadas.
-
-            Añade tu primer enlace para crear tu biblioteca.
+            Selecciona una playlist para ver sus canciones.
 
           </div>
 
