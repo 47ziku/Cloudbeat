@@ -1229,9 +1229,43 @@ function renderLibrary() {
 
         playTrack(track.url, false);
 
+      } else if (track.type === "youtube" && track.videoId) {
+
+        youtubePlayer.innerHTML = "";
+
+        const frame = document.createElement("iframe");
+
+        frame.title = "Reproductor de YouTube";
+
+        frame.height = "220";
+
+        frame.allow =
+
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        frame.allowFullscreen = true;
+
+        frame.src =
+
+          "https://www.youtube.com/embed/" +
+
+          encodeURIComponent(track.videoId) +
+
+          "?autoplay=1";
+
+        youtubePlayer.appendChild(frame);
+
+        stickyPlayer.innerHTML = "";
+
+        stickyPlayer.classList.add("active");
+
+        document.body.classList.add("player-active");
+
+        stickyPlayer.appendChild(youtubePlayer);
+
       }
 
-    });
+    })
 
     const remove = document.createElement("button");
 
