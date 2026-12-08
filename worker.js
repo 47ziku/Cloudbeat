@@ -34,6 +34,94 @@ export default {
 
     const url = new URL(request.url);
 
+    
+
+    // RESOLVER ENLACES CORTOS DE SOUNDCLOUD
+
+    if (url.pathname === "/resolve-soundcloud") {
+
+      if (request.method !== "GET") {
+
+        return Response.json(
+
+          { error: "Método no permitido" },
+
+          { status: 405, headers: corsHeaders }
+
+        );
+
+      }
+
+      const shortLink = url.searchParams.get("url");
+
+      try {
+
+        if (!shortLink) {
+
+          throw new Error("Falta el enlace");
+
+        }
+
+        const shortUrl = new URL(shortLink);
+
+        if (
+
+          shortUrl.protocol !== "https:" ||
+
+          shortUrl.hostname !== "on.soundcloud.com"
+
+        ) {
+
+          throw new Error("Enlace corto no válido");
+
+        }
+
+        const response = await fetch(shortUrl.href, {
+
+          redirect: "follow"
+
+        });
+
+        const finalUrl = new URL(response.url);
+
+        const allowedHosts = [
+
+          "soundcloud.com",
+
+          "www.soundcloud.com",
+
+          "m.soundcloud.com"
+
+        ];
+
+        if (!allowedHosts.includes(finalUrl.hostname.toLowerCase())) {
+
+          throw new Error("No se pudo resolver el enlace");
+
+        }
+
+        return Response.json(
+
+          { url: "https://soundcloud.com" + finalUrl.pathname },
+
+          { headers: corsHeaders }
+
+        );
+
+      } catch (error) {
+
+        return Response.json(
+
+          { error: "No se pudo resolver el enlace corto de SoundCloud" },
+
+          { status: 400, headers: corsHeaders }
+
+        );
+
+      }
+
+    }
+    
     if (url.pathname !== "/search") {
 
       return new Response("CloudBeat YouTube API activa", {
