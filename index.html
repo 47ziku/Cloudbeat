@@ -1187,17 +1187,21 @@ function renderLibrary() {
 
     const name = document.createElement("strong");
 
-    name.textContent = track.url
+    name.textContent = track.type === "youtube"
 
-      ? track.url.replace(
+      ? track.title
 
-          /^https:\/\/(www\.)?soundcloud\.com\//,
+      : track.url
 
-          ""
+        ? track.url.replace(
 
-        )
+            /^https:\/\/(www\.)?soundcloud\.com\//,
 
-      : "Canción guardada";
+            ""
+
+          )
+
+        : "Canción guardada";
 
     const subtitle = document.createElement("small");
 
@@ -1444,9 +1448,73 @@ document.getElementById("createPlaylistButton").addEventListener(
 
           });
 
-          row.append(image, info, play);
+          const addButton = document.createElement("button");
 
-          youtubeResults.appendChild(row);
+          addButton.className = "small-button";
+
+          addButton.textContent = "＋";
+
+          addButton.setAttribute("aria-label", "Añadir a mi playlist");
+
+          addButton.addEventListener("click", () => {
+
+            const selectedPlaylist = playlists.find(
+
+              item => item.id === selectedPlaylistId
+
+            );
+
+            if (!selectedPlaylist) {
+
+              alert("Primero crea una playlist en tu Biblioteca.");
+
+              return;
+
+            }
+
+            const alreadySaved = selectedPlaylist.tracks.some(
+
+              item =>
+
+                item.type === "youtube" &&
+
+                item.videoId === track.videoId
+
+            );
+
+            if (alreadySaved) {
+
+              alert("Esta canción ya está en esta playlist.");
+
+              return;
+
+            }
+
+            selectedPlaylist.tracks.push({
+
+              type: "youtube",
+
+              videoId: track.videoId,
+
+              title: track.title,
+
+              artist: track.artist,
+
+              thumbnail: track.thumbnail
+
+            });
+
+            saveLibrary();
+
+            addButton.textContent = "✓";
+
+            addButton.disabled = true;
+
+          });
+
+          row.append(image, info, play, addButton);
+
+          youtubeResults.appendChild(row)
 
         });
 
