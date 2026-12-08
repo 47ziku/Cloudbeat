@@ -590,6 +590,12 @@ body {
 
   <div id="nowPlayingTitle">Ninguna canción seleccionada</div>
 
+    <button id="continueSoundCloudButton" class="main-button">
+
+  ▶ Continuar reproducción
+
+</button>
+
   <div class="playlist-control-buttons">
 
     <button id="prevTrackButton" class="small-button">⏮</button>
@@ -920,6 +926,8 @@ let soundCloudWidgetApiPromise = null;
 
 let activePlaylistPlaybackToken = 0;
 
+    let activeSoundCloudWidget = null;
+
 function loadSoundCloudWidgetApi() {
 
   if (window.SC && window.SC.Widget) {
@@ -979,6 +987,20 @@ function handlePlaylistTrackEnded() {
     nextPlaylistTrack();
 
   }
+
+}
+
+    function continueSoundCloudPlayback() {
+
+  if (!activeSoundCloudWidget) {
+
+    alert("No hay una canción de SoundCloud preparada.");
+
+    return;
+
+  }
+
+  activeSoundCloudWidget.play();
 
 }
 
@@ -1095,6 +1117,8 @@ if (fromPlaylist) {
     }
 
     const widget = window.SC.Widget(frame);
+
+activeSoundCloudWidget = widget;
 
     widget.bind(
 
@@ -2120,6 +2144,14 @@ document.getElementById("prevTrackButton").addEventListener(
   "click",
 
   previousPlaylistTrack
+
+);
+
+document.getElementById("continueSoundCloudButton").addEventListener(
+
+  "click",
+
+  continueSoundCloudPlayback
 
 );
 
