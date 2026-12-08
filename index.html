@@ -813,46 +813,6 @@ if (!url) {
 
 }
 
-    // NAVEGACIÓN ENTRE PESTAÑAS
-
-    const navButtons = document.querySelectorAll(".nav-button");
-
-    const tabPanels = document.querySelectorAll(".tab-panel");
-
-    navButtons.forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        const selectedTab = button.dataset.tab;
-
-        tabPanels.forEach(panel => {
-
-          panel.classList.toggle(
-
-            "active",
-
-            panel.id === "tab-" + selectedTab
-
-          );
-
-        });
-
-        navButtons.forEach(navButton => {
-
-          navButton.classList.toggle("active", navButton === button);
-
-        });
-
-        document.getElementById("appMain").scrollTop = 0;
-
-      });
-
-    });
-      
-      renderLibrary();
-
-    }
-
     function renderLibrary() {
 
       trackCount.textContent = tracks.length +
