@@ -1316,6 +1316,34 @@ if (fromPlaylist) {
 
     widget.bind(
 
+      window.SC.Widget.Events.PLAY,
+
+      () => {
+
+        if (playbackToken !== activePlaylistPlaybackToken) return;
+
+        statusText.textContent = "DIAGNÓSTICO: SoundCloud informa PLAY.";
+
+      }
+
+    );
+
+    widget.bind(
+
+      window.SC.Widget.Events.PAUSE,
+
+      () => {
+
+        if (playbackToken !== activePlaylistPlaybackToken) return;
+
+        statusText.textContent = "DIAGNÓSTICO: SoundCloud informa PAUSE.";
+
+      }
+
+    );
+
+    widget.bind(
+
       window.SC.Widget.Events.FINISH,
 
       () => {
