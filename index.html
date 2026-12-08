@@ -1118,18 +1118,63 @@ function playYouTubePlaylistTrack(videoId) {
 
     function continueSoundCloudPlayback() {
 
-  if (!activeSoundCloudWidget) {
+  const playlist = playlists.find(
 
-    alert("No hay una canción de SoundCloud preparada.");
+    item => item.id === currentPlaylistId
+
+  );
+
+  const track = playlist
+
+    ? playlist.tracks[currentTrackIndex]
+
+    : null;
+
+  if (!track) {
+
+    alert("No hay ninguna canción de una playlist preparada.");
 
     return;
 
   }
 
-  activeSoundCloudWidget.play();
+  if (track.type === "youtube") {
+
+    if (
+
+      activeYouTubePlayer &&
+
+      typeof activeYouTubePlayer.playVideo === "function"
+
+    ) {
+
+      activeYouTubePlayer.playVideo();
+
+    } else {
+
+      alert("El reproductor de YouTube todavía no está preparado. Espera un momento y vuelve a pulsar.");
+
+    }
+
+    return;
+
+  }
+
+  if (track.type === "soundcloud") {
+
+    if (activeSoundCloudWidget) {
+
+      activeSoundCloudWidget.play();
+
+    } else {
+
+      alert("No hay una canción de SoundCloud preparada.");
+
+    }
+
+  }
 
 }
-
     async function playTrack(url, save = false, fromPlaylist = false) {
 
       const originalUrl = url.trim();
