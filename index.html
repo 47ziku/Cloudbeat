@@ -713,6 +713,7 @@ body {
     const trackCount = document.getElementById("trackCount");
 
     const loadButton = document.getElementById("loadButton");
+    const addSoundCloudButton = document.getElementById("addSoundCloudButton");
 const stickyPlayer = document.getElementById("stickyPlayer");
     
     let playlists = [];
@@ -829,7 +830,7 @@ function cleanSoundCloudUrl(value) {
 
 }
 
-    async function playTrack(url, save = true) {
+    async function playTrack(url, save = false) {
 
       const originalUrl = url.trim();
 
@@ -979,6 +980,108 @@ function cleanSoundCloudUrl(value) {
 
     }
 
+    async function addSoundCloudToPlaylist() {
+
+  let url = urlInput.value.trim();
+
+  if (!url) {
+
+    alert("Primero pega un enlace de SoundCloud.");
+
+    return;
+
+  }
+
+  const selectedPlaylist = playlists.find(
+
+    item => item.id === selectedPlaylistId
+
+  );
+
+  if (!selectedPlaylist) {
+
+    alert("Primero crea o selecciona una playlist en tu Biblioteca.");
+
+    return;
+
+  }
+
+  if (/^https:\/\/on\.soundcloud\.com\//i.test(url)) {
+
+    statusText.textContent = "Reconociendo enlace de SoundCloud…";
+
+    try {
+
+      const response = await fetch(
+
+        "https://cloudbeat-youtube.atziku.workers.dev/resolve-soundcloud?url=" +
+
+        encodeURIComponent(url)
+
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.url) {
+
+        throw new Error("No se pudo resolver el enlace");
+
+      }
+
+      url = data.url;
+
+    } catch (error) {
+
+      statusText.textContent = "No se ha podido reconocer ese enlace.";
+
+      return;
+
+    }
+
+  }
+
+  url = cleanSoundCloudUrl(url);
+
+  if (!url) {
+
+    alert("El enlace de SoundCloud no es válido.");
+
+    return;
+
+  }
+
+  const alreadySaved = selectedPlaylist.tracks.some(
+
+    item => item.type === "soundcloud" && item.url === url
+
+  );
+
+  if (alreadySaved) {
+
+    alert("Esta canción ya está en esta playlist.");
+
+    return;
+
+  }
+
+  selectedPlaylist.tracks.push({
+
+    type: "soundcloud",
+
+    url: url
+
+  });
+
+  urlInput.value = url;
+
+  saveLibrary();
+
+  statusText.textContent = "Canción añadida a tu playlist.";
+
+  addSoundCloudButton.textContent = "✓ Añadida";
+
+}
+    
     function saveLibrary() {
 
   localStorage.setItem(
@@ -1344,6 +1447,12 @@ document.getElementById("createPlaylistButton").addEventListener(
       playTrack(urlInput.value.trim());
 
     });
+
+    addSoundCloudButton.addEventListener("click", () => {
+
+  addSoundCloudToPlaylist();
+
+});
 
     urlInput.addEventListener("keydown", event => {
 
