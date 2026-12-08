@@ -1414,49 +1414,15 @@ function renderLibrary() {
 
     play.setAttribute("aria-label", "Reproducir");
 
-    play.addEventListener("click", () => {
+    
 
-      if (track.type === "soundcloud" && track.url) {
+play.addEventListener("click", () => {
 
-        playTrack(track.url, false);
+  currentPlaylistId = selectedPlaylistId;
 
-      } else if (track.type === "youtube" && track.videoId) {
+  playPlaylistTrack(index);
 
-        youtubePlayer.innerHTML = "";
-
-        const frame = document.createElement("iframe");
-
-        frame.title = "Reproductor de YouTube";
-
-        frame.height = "220";
-
-        frame.allow =
-
-          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-        frame.allowFullscreen = true;
-
-        frame.src =
-
-          "https://www.youtube.com/embed/" +
-
-          encodeURIComponent(track.videoId) +
-
-          "?autoplay=1";
-
-        youtubePlayer.appendChild(frame);
-
-        stickyPlayer.innerHTML = "";
-
-        stickyPlayer.classList.add("active");
-
-        document.body.classList.add("player-active");
-
-        stickyPlayer.appendChild(youtubePlayer);
-
-      }
-
-    })
+});
 
     const remove = document.createElement("button");
 
@@ -1554,6 +1520,98 @@ document.getElementById("createPlaylistButton").addEventListener(
     const youtubeResults = document.getElementById("youtubeResults");
 
     const youtubePlayer = document.getElementById("youtubePlayer");
+
+    
+
+// CONTROL DE REPRODUCCIÓN DE PLAYLISTS
+
+let currentPlaylistId = null;
+
+let currentTrackIndex = -1;
+
+const playlistControls = document.getElementById("playlistControls");
+
+const nowPlayingTitle = document.getElementById("nowPlayingTitle");
+
+function playPlaylistTrack(index) {
+
+  const playlist = playlists.find(
+
+    item => item.id === currentPlaylistId
+
+  );
+
+  if (!playlist || index < 0 || index >= playlist.tracks.length) {
+
+    return;
+
+  }
+
+  const track = playlist.tracks[index];
+
+  currentPlaylistId = playlist.id;
+
+  currentTrackIndex = index;
+
+  const title = track.type === "youtube"
+
+    ? track.title
+
+    : track.url
+
+      ? track.url.replace(/^https:\/\/(www\.)?soundcloud\.com\//, "")
+
+      : "Canción de SoundCloud";
+
+  nowPlayingTitle.textContent = title;
+
+  playlistControls.classList.add("active");
+
+  if (track.type === "soundcloud" && track.url) {
+
+    playTrack(track.url, false);
+
+    return;
+
+  }
+
+  if (track.type === "youtube" && track.videoId) {
+
+    youtubePlayer.innerHTML = "";
+
+    const frame = document.createElement("iframe");
+
+    frame.title = "Reproductor de YouTube";
+
+    frame.height = "220";
+
+    frame.allow =
+
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+    frame.allowFullscreen = true;
+
+    frame.src =
+
+      "https://www.youtube.com/embed/" +
+
+      encodeURIComponent(track.videoId) +
+
+      "?autoplay=1";
+
+    youtubePlayer.appendChild(frame);
+
+    stickyPlayer.innerHTML = "";
+
+    stickyPlayer.classList.add("active");
+
+    document.body.classList.add("player-active");
+
+    stickyPlayer.appendChild(youtubePlayer);
+
+  }
+
+}
 
     async function searchYouTube() {
 
