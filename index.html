@@ -1831,7 +1831,63 @@ function playPlaylistTrack(index) {
 
     
 
-// ANTERIOR Y SIGUIENTE EN LA PLAYLIST
+
+
+// CONTROLES DE REPRODUCCIÓN DE PLAYLISTS
+
+let shuffleEnabled = false;
+
+let repeatMode = "off";
+
+const shuffleTrackButton = document.getElementById("shuffleTrackButton");
+
+const repeatTrackButton = document.getElementById("repeatTrackButton");
+
+function updatePlaylistButtons() {
+
+  shuffleTrackButton.classList.toggle("active", shuffleEnabled);
+
+  shuffleTrackButton.title = shuffleEnabled
+
+    ? "Modo aleatorio activado"
+
+    : "Modo aleatorio desactivado";
+
+  repeatTrackButton.textContent =
+
+    repeatMode === "one" ? "🔂" : "🔁";
+
+  repeatTrackButton.classList.toggle("active", repeatMode !== "off");
+
+  repeatTrackButton.title =
+
+    repeatMode === "off"
+
+      ? "Sin repetición"
+
+      : repeatMode === "all"
+
+        ? "Repetir playlist"
+
+        : "Repetir canción";
+
+}
+
+function randomPlaylistIndex(playlist) {
+
+  if (playlist.tracks.length <= 1) return currentTrackIndex;
+
+  let index;
+
+  do {
+
+    index = Math.floor(Math.random() * playlist.tracks.length);
+
+  } while (index === currentTrackIndex);
+
+  return index;
+
+}
 
 function nextPlaylistTrack() {
 
@@ -1843,11 +1899,23 @@ function nextPlaylistTrack() {
 
   if (!playlist || playlist.tracks.length === 0) return;
 
+  if (shuffleEnabled && playlist.tracks.length > 1) {
+
+    playPlaylistTrack(randomPlaylistIndex(playlist));
+
+    return;
+
+  }
+
   const nextIndex = currentTrackIndex + 1;
 
   if (nextIndex < playlist.tracks.length) {
 
     playPlaylistTrack(nextIndex);
+
+  } else if (repeatMode === "all") {
+
+    playPlaylistTrack(0);
 
   } else {
 
@@ -1867,11 +1935,23 @@ function previousPlaylistTrack() {
 
   if (!playlist || playlist.tracks.length === 0) return;
 
+  if (shuffleEnabled && playlist.tracks.length > 1) {
+
+    playPlaylistTrack(randomPlaylistIndex(playlist));
+
+    return;
+
+  }
+
   const previousIndex = currentTrackIndex - 1;
 
   if (previousIndex >= 0) {
 
     playPlaylistTrack(previousIndex);
+
+  } else if (repeatMode === "all") {
+
+    playPlaylistTrack(playlist.tracks.length - 1);
 
   } else {
 
@@ -1880,6 +1960,34 @@ function previousPlaylistTrack() {
   }
 
 }
+
+shuffleTrackButton.addEventListener("click", () => {
+
+  shuffleEnabled = !shuffleEnabled;
+
+  updatePlaylistButtons();
+
+});
+
+repeatTrackButton.addEventListener("click", () => {
+
+  if (repeatMode === "off") {
+
+    repeatMode = "all";
+
+  } else if (repeatMode === "all") {
+
+    repeatMode = "one";
+
+  } else {
+
+    repeatMode = "off";
+
+  }
+
+  updatePlaylistButtons();
+
+});
 
 document.getElementById("nextTrackButton").addEventListener(
 
@@ -1896,6 +2004,8 @@ document.getElementById("prevTrackButton").addEventListener(
   previousPlaylistTrack
 
 );
+
+updatePlaylistButtons();
 
     // NAVEGACIÓN ENTRE PESTAÑAS
 
