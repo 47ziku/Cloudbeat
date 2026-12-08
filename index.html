@@ -1146,7 +1146,7 @@ function playYouTubePlaylistTrack(videoId) {
 
     } else {
 
-      alert("El reproductor de YouTube todavía no está preparado. Espera un momento y vuelve a pulsar.");
+      alert("El reproductor de YouTube todavía no está preparado.");
 
     }
 
@@ -1156,11 +1156,23 @@ function playYouTubePlaylistTrack(videoId) {
 
   if (!activeSoundCloudWidget) {
 
-    alert("No hay una canción de SoundCloud preparada.");
+    alert("SoundCloud todavía está preparando la canción.");
 
     return;
 
   }
+
+  if (!activeSoundCloudWidgetReady) {
+
+    alert("Espera a que SoundCloud termine de preparar la canción.");
+
+    return;
+
+  }
+
+  activeSoundCloudWidget.play();
+
+}
 
   activeSoundCloudWidget.play();
 
