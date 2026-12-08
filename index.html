@@ -1829,6 +1829,74 @@ function playPlaylistTrack(index) {
 
     });
 
+    
+
+// ANTERIOR Y SIGUIENTE EN LA PLAYLIST
+
+function nextPlaylistTrack() {
+
+  const playlist = playlists.find(
+
+    item => item.id === currentPlaylistId
+
+  );
+
+  if (!playlist || playlist.tracks.length === 0) return;
+
+  const nextIndex = currentTrackIndex + 1;
+
+  if (nextIndex < playlist.tracks.length) {
+
+    playPlaylistTrack(nextIndex);
+
+  } else {
+
+    nowPlayingTitle.textContent = "Fin de la playlist";
+
+  }
+
+}
+
+function previousPlaylistTrack() {
+
+  const playlist = playlists.find(
+
+    item => item.id === currentPlaylistId
+
+  );
+
+  if (!playlist || playlist.tracks.length === 0) return;
+
+  const previousIndex = currentTrackIndex - 1;
+
+  if (previousIndex >= 0) {
+
+    playPlaylistTrack(previousIndex);
+
+  } else {
+
+    nowPlayingTitle.textContent = "Primera canción de la playlist";
+
+  }
+
+}
+
+document.getElementById("nextTrackButton").addEventListener(
+
+  "click",
+
+  nextPlaylistTrack
+
+);
+
+document.getElementById("prevTrackButton").addEventListener(
+
+  "click",
+
+  previousPlaylistTrack
+
+);
+
     // NAVEGACIÓN ENTRE PESTAÑAS
 
 const navButtons = document.querySelectorAll(".nav-button");
