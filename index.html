@@ -709,22 +709,78 @@ body {
     const loadButton = document.getElementById("loadButton");
 const stickyPlayer = document.getElementById("stickyPlayer");
     
-    let tracks = [];
+    let playlists = [];
 
-    try {
+let selectedPlaylistId = null;
 
-      tracks = JSON.parse(localStorage.getItem("cloudbeat-library") || "[]");
+try {
 
-      if (!Array.isArray(tracks)) tracks = [];
+  const savedPlaylists = JSON.parse(
 
-    } catch (error) {
+    localStorage.getItem("cloudbeat-playlists") || "null"
 
-      tracks = [];
+  );
+
+  if (Array.isArray(savedPlaylists) && savedPlaylists.length > 0) {
+
+    playlists = savedPlaylists;
+
+  } else {
+
+    const oldTracks = JSON.parse(
+
+      localStorage.getItem("cloudbeat-library") || "[]"
+
+    );
+
+    playlists = [];
+
+    if (Array.isArray(oldTracks) && oldTracks.length > 0) {
+
+      playlists.push({
+
+        id: "playlist-" + Date.now(),
+
+        name: "Mis canciones",
+
+        tracks: oldTracks
+
+          .filter(item => item && item.url)
+
+          .map(item => ({
+
+            type: "soundcloud",
+
+            url: item.url
+
+          }))
+
+      });
 
     }
 
-    
+  }
 
+  playlists = playlists.map(playlist => ({
+
+    id: playlist.id || ("playlist-" + Date.now() + Math.random()),
+
+    name: playlist.name || "Mi playlist",
+
+    tracks: Array.isArray(playlist.tracks) ? playlist.tracks : []
+
+  }));
+
+  selectedPlaylistId = playlists.length > 0 ? playlists[0].id : null;
+
+} catch (error) {
+
+  playlists = [];
+
+  selectedPlaylistId = null;
+
+}
+    
 function cleanSoundCloudUrl(value) {
 
   try {
@@ -865,107 +921,377 @@ function cleanSoundCloudUrl(value) {
 
       statusText.textContent = "Cargando SoundCloud…";
 
-      if (save && !tracks.some(item => item.url === url)) {
+      if (save) {
 
-        tracks.unshift({ url });
+  if (playlists.length === 0) {
 
-        saveLibrary();
+    playlists.push({
 
-      }
+      id: "playlist-" + Date.now(),
 
-    }
+      name: "Mis canciones",
+
+      tracks: []
+
+    });
+
+    selectedPlaylistId = playlists[0].id;
+
+  }
+
+  const selectedPlaylist = playlists.find(
+
+    item => item.id === selectedPlaylistId
+
+  );
+
+  if (
+
+    selectedPlaylist &&
+
+    !selectedPlaylist.tracks.some(
+
+      item => item.type === "soundcloud" && item.url === url
+
+    )
+
+  ) {
+
+    selectedPlaylist.tracks.unshift({
+
+      type: "soundcloud",
+
+      url: url
+
+    });
+
+    saveLibrary();
+
+  }
+
+}
 
     function saveLibrary() {
 
-  localStorage.setItem("cloudbeat-library", JSON.stringify(tracks));
+  localStorage.setItem(
+
+    "cloudbeat-playlists",
+
+    JSON.stringify(playlists)
+
+  );
+
+  const oldTracks = playlists.flatMap(playlist =>
+
+    playlist.tracks
+
+      .filter(track => track.type === "soundcloud" && track.url)
+
+      .map(track => ({ url: track.url }))
+
+  );
+
+  localStorage.setItem(
+
+    "cloudbeat-library",
+
+    JSON.stringify(oldTracks)
+
+  );
 
   renderLibrary();
 
 }
 
-    function renderLibrary() {
+function renderLibrary() {
 
-      trackCount.textContent = tracks.length +
+  const playlistsList = document.getElementById("playlistsList");
 
-        (tracks.length === 1 ? " guardado" : " guardados");
+  const selectedPlaylistTitle = document.getElementById(
 
-      library.innerHTML = "";
+    "selectedPlaylistTitle"
 
-      if (tracks.length === 0) {
+  );
 
-        library.innerHTML =
+  const totalTracks = playlists.reduce(
 
-          '<div class="empty">Todavía no tienes canciones guardadas.<br>Añade tu primer enlace para crear tu biblioteca.</div>';
+    (total, playlist) => total + playlist.tracks.length,
+
+    0
+
+  );
+
+  trackCount.textContent =
+
+    totalTracks + (totalTracks === 1 ? " canción" : " canciones");
+
+  playlistsList.innerHTML = "";
+
+  library.innerHTML = "";
+
+  if (playlists.length === 0) {
+
+    playlistsList.innerHTML =
+
+      '<div class="empty">Todavía no has creado ninguna playlist.</div>';
+
+    selectedPlaylistTitle.textContent = "Mis canciones";
+
+    library.innerHTML =
+
+      '<div class="empty">Crea una playlist para empezar a guardar música.</div>';
+
+    return;
+
+  }
+
+  playlists.forEach(playlist => {
+
+    const row = document.createElement("div");
+
+    row.className = "track";
+
+    const selectButton = document.createElement("button");
+
+    selectButton.className = "small-button";
+
+    selectButton.textContent = playlist.name;
+
+    if (playlist.id === selectedPlaylistId) {
+
+      selectButton.style.background = "#ff6b24";
+
+      selectButton.style.color = "#17120f";
+
+    }
+
+    selectButton.addEventListener("click", () => {
+
+      selectedPlaylistId = playlist.id;
+
+      renderLibrary();
+
+    });
+
+    const renameButton = document.createElement("button");
+
+    renameButton.className = "small-button";
+
+    renameButton.textContent = "Renombrar";
+
+    renameButton.addEventListener("click", () => {
+
+      const newName = prompt(
+
+        "Nuevo nombre para la playlist:",
+
+        playlist.name
+
+      );
+
+      if (newName && newName.trim()) {
+
+        playlist.name = newName.trim().slice(0, 40);
+
+        saveLibrary();
+
+      }
+
+    });
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "small-button";
+
+    deleteButton.textContent = "×";
+
+    deleteButton.setAttribute("aria-label", "Eliminar playlist");
+
+    deleteButton.addEventListener("click", () => {
+
+      if (!confirm("¿Quieres eliminar esta playlist y sus canciones?")) {
 
         return;
 
       }
 
-      tracks.forEach((track, index) => {
+      playlists = playlists.filter(
 
-        const row = document.createElement("div");
+        item => item.id !== playlist.id
 
-        row.className = "track";
+      );
 
-        const icon = document.createElement("div");
+      if (selectedPlaylistId === playlist.id) {
 
-        icon.className = "track-icon";
+        selectedPlaylistId =
 
-        icon.textContent = "♫";
+          playlists.length > 0 ? playlists[0].id : null;
 
-        const info = document.createElement("div");
+      }
 
-        info.className = "track-info";
+      saveLibrary();
 
-        const name = document.createElement("strong");
+    });
 
-        name.textContent = track.url.replace(/^https:\/\/(www\.)?soundcloud\.com\//, "");
+    row.append(selectButton, renameButton, deleteButton);
 
-        const subtitle = document.createElement("small");
+    playlistsList.appendChild(row);
 
-        subtitle.textContent = "SoundCloud";
+  });
 
-        info.append(name, subtitle);
+  const selectedPlaylist = playlists.find(
 
-        const actions = document.createElement("div");
+    item => item.id === selectedPlaylistId
 
-        actions.className = "track-actions";
+  );
 
-        const play = document.createElement("button");
+  if (!selectedPlaylist) {
 
-        play.className = "small-button";
+    selectedPlaylistId = playlists[0].id;
 
-        play.textContent = "▶";
+    renderLibrary();
 
-        play.setAttribute("aria-label", "Reproducir");
+    return;
 
-        play.addEventListener("click", () => playTrack(track.url, false));
+  }
 
-        const remove = document.createElement("button");
+  selectedPlaylistTitle.textContent = selectedPlaylist.name;
 
-        remove.className = "small-button";
+  if (selectedPlaylist.tracks.length === 0) {
 
-        remove.textContent = "×";
+    library.innerHTML =
 
-        remove.setAttribute("aria-label", "Eliminar");
+      '<div class="empty">Esta playlist todavía no tiene canciones. Reproduce un enlace de SoundCloud para guardarlo aquí.</div>';
 
-        remove.addEventListener("click", () => {
+    return;
 
-          tracks.splice(index, 1);
+  }
 
-          saveLibrary();
+  selectedPlaylist.tracks.forEach((track, index) => {
 
-        });
+    const row = document.createElement("div");
 
-        actions.append(play, remove);
+    row.className = "track";
 
-        row.append(icon, info, actions);
+    const icon = document.createElement("div");
 
-        library.appendChild(row);
+    icon.className = "track-icon";
 
-      });
+    icon.textContent = "♫";
+
+    const info = document.createElement("div");
+
+    info.className = "track-info";
+
+    const name = document.createElement("strong");
+
+    name.textContent = track.url
+
+      ? track.url.replace(
+
+          /^https:\/\/(www\.)?soundcloud\.com\//,
+
+          ""
+
+        )
+
+      : "Canción guardada";
+
+    const subtitle = document.createElement("small");
+
+    subtitle.textContent =
+
+      track.type === "youtube" ? "YouTube" : "SoundCloud";
+
+    info.append(name, subtitle);
+
+    const actions = document.createElement("div");
+
+    actions.className = "track-actions";
+
+    const play = document.createElement("button");
+
+    play.className = "small-button";
+
+    play.textContent = "▶";
+
+    play.setAttribute("aria-label", "Reproducir");
+
+    play.addEventListener("click", () => {
+
+      if (track.type === "soundcloud" && track.url) {
+
+        playTrack(track.url, false);
+
+      }
+
+    });
+
+    const remove = document.createElement("button");
+
+    remove.className = "small-button";
+
+    remove.textContent = "×";
+
+    remove.setAttribute("aria-label", "Eliminar canción");
+
+    remove.addEventListener("click", () => {
+
+      selectedPlaylist.tracks.splice(index, 1);
+
+      saveLibrary();
+
+    });
+
+    actions.append(play, remove);
+
+    row.append(icon, info, actions);
+
+    library.appendChild(row);
+
+  });
+
+}
+
+document.getElementById("createPlaylistButton").addEventListener(
+
+  "click",
+
+  () => {
+
+    const input = document.getElementById("playlistNameInput");
+
+    const name = input.value.trim();
+
+    if (!name) {
+
+      input.focus();
+
+      return;
 
     }
+
+    const playlist = {
+
+      id: "playlist-" + Date.now(),
+
+      name: name.slice(0, 40),
+
+      tracks: []
+
+    };
+
+    playlists.push(playlist);
+
+    selectedPlaylistId = playlist.id;
+
+    input.value = "";
+
+    saveLibrary();
+
+  }
+
+);
 
     loadButton.addEventListener("click", () => {
 
