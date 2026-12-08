@@ -807,9 +807,11 @@ if (!url) {
 
     function saveLibrary() {
 
-      localStorage.setItem("cloudbeat-library", JSON.stringify(tracks));
+  localStorage.setItem("cloudbeat-library", JSON.stringify(tracks));
 
-     
+  renderLibrary();
+
+}
 
     // NAVEGACIÓN ENTRE PESTAÑAS
 
