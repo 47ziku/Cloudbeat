@@ -2047,6 +2047,12 @@ function playPlaylistTrack(index) {
 
         const data = await response.json();
 
+    youtubeQuotaStatus.textContent =
+
+  "Cuota diaria: " + data.quotaUsed + " de " + data.quotaLimit +
+
+  " búsquedas utilizadas";
+
 youtubeNextPageToken = data.nextPageToken || null;
 
 if (!data.results || data.results.length === 0) {
