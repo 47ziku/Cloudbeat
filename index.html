@@ -2043,13 +2043,17 @@ function playPlaylistTrack(index) {
 
         const data = await response.json();
 
-        if (!data.results || data.results.length === 0) {
+youtubeNextPageToken = data.nextPageToken || null;
 
-          youtubeStatus.textContent = "No se han encontrado canciones.";
+if (!data.results || data.results.length === 0) {
 
-          return;
+  youtubeStatus.textContent = "No se han encontrado más canciones.";
 
-        }
+  youtubeLoadMore.style.display = "none";
+
+  return;
+
+}
 
         youtubeStatus.textContent =
 
