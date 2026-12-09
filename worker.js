@@ -290,11 +290,15 @@ youtubeUrl.search = new URLSearchParams({
 
   {
 
-    results,
+  results,
 
-    nextPageToken: data.nextPageToken || null
+  nextPageToken: data.nextPageToken || null,
 
-  },
+  quotaUsed,
+
+  quotaLimit
+
+},
 
   { headers: corsHeaders }
 
