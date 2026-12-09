@@ -234,11 +234,17 @@ youtubeUrl.search = new URLSearchParams({
 
       return Response.json(
 
-        { results },
+  {
 
-        { headers: corsHeaders }
+    results,
 
-      );
+    nextPageToken: data.nextPageToken || null
+
+  },
+
+  { headers: corsHeaders }
+
+);
 
     } catch (error) {
 
