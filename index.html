@@ -1921,6 +1921,12 @@ document.getElementById("createPlaylistButton").addEventListener(
 
     const youtubePlayer = document.getElementById("youtubePlayer");
 
+    const youtubeLoadMore = document.getElementById("youtubeLoadMore");
+
+    let youtubeNextPageToken = null;
+
+    let youtubeCurrentQuery = "";
+
     
 
 // CONTROL DE REPRODUCCIÓN DE PLAYLISTS
