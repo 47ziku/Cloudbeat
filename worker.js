@@ -198,6 +198,60 @@ youtubeUrl.search = new URLSearchParams({
 
     try {
 
+      const pacificDate = new Intl.DateTimeFormat("en-CA", {
+
+        timeZone: "America/Los_Angeles",
+
+        year: "numeric",
+
+        month: "2-digit",
+
+        day: "2-digit"
+
+      }).format(new Date());
+
+      const quotaKey = `youtube-search:${pacificDate}`;
+
+      const quotaLimit = 90;
+
+      const currentQuota = Number(
+
+        await env.YOUTUBE_QUOTA.get(quotaKey) || "0"
+
+      );
+
+      if (currentQuota >= quotaLimit) {
+
+        return Response.json(
+
+          {
+
+            error: "Límite diario de búsquedas alcanzado.",
+
+            quotaUsed: currentQuota,
+
+            quotaLimit
+
+          },
+
+          { status: 429, headers: corsHeaders }
+
+        );
+
+      }
+
+      const quotaUsed = currentQuota + 1;
+
+      await env.YOUTUBE_QUOTA.put(
+
+        quotaKey,
+
+        String(quotaUsed),
+
+        { expirationTtl: 172800 }
+
+      );
+
       const response = await fetch(youtubeUrl);
 
       const data = await response.json();
