@@ -2207,6 +2207,14 @@ if (!data.results || data.results.length === 0) {
 
         });
 
+    youtubeStatus.textContent =
+
+          "Canciones cargadas: " + youtubeResults.children.length;
+
+        youtubeLoadMore.style.display =
+
+          youtubeNextPageToken ? "block" : "none";
+
       } catch (error) {
 
         youtubeStatus.textContent =
