@@ -2231,7 +2231,7 @@ if (!data.results || data.results.length === 0) {
 
     }
 
-    youtubeSearchButton.addEventListener("click", searchYouTube);
+    youtubeSearchButton.addEventListener("click", () => searchYouTube());
 
     youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
 
