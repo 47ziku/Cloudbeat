@@ -1991,31 +1991,49 @@ function playPlaylistTrack(index) {
 
 }
 
-    async function searchYouTube() {
+    async function searchYouTube(loadMore = false) {
 
-      const query = youtubeSearch.value.trim();
+  const query = youtubeSearch.value.trim();
 
-      if (query.length < 2) {
+  if (query.length < 2) {
 
-        youtubeStatus.textContent = "Escribe el nombre de una canción o artista.";
+    youtubeStatus.textContent = "Escribe el nombre de una canción o artista.";
 
-        return;
+    return;
 
-      }
+  }
 
-      youtubeSearchButton.disabled = true;
+  if (!loadMore) {
 
-      youtubeStatus.textContent = "Buscando canciones...";
+    youtubeCurrentQuery = query;
 
-      try {
+    youtubeNextPageToken = null;
 
-        const response = await fetch(
+    youtubeResults.innerHTML = "";
 
-          "https://cloudbeat-youtube.atziku.workers.dev/search?q=" +
+  }
 
-          encodeURIComponent(query)
+  youtubeSearchButton.disabled = true;
 
-        );
+  youtubeLoadMore.disabled = true;
+
+  youtubeStatus.textContent = "Buscando canciones...";
+
+  try {
+
+    let searchUrl =
+
+      "https://cloudbeat-youtube.atziku.workers.dev/search?q=" +
+
+      encodeURIComponent(query);
+
+    if (loadMore && youtubeNextPageToken) {
+
+      searchUrl += "&pageToken=" + encodeURIComponent(youtubeNextPageToken);
+
+    }
+
+    const response = await fetch(searchUrl);
 
         if (!response.ok) {
 
