@@ -176,21 +176,25 @@ export default {
 
     );
 
-    youtubeUrl.search = new URLSearchParams({
+    const pageToken = url.searchParams.get("pageToken") || "";
 
-      part: "snippet",
+youtubeUrl.search = new URLSearchParams({
 
-      type: "video",
+  part: "snippet",
 
-      videoCategoryId: "10",
+  type: "video",
 
-      maxResults: "10",
+  videoCategoryId: "10",
 
-      q: query,
+  maxResults: "50",
 
-      key: env.YOUTUBE_API_KEY
+  pageToken: pageToken,
 
-    }).toString();
+  q: query,
+
+  key: env.YOUTUBE_API_KEY
+
+}).toString();
 
     try {
 
