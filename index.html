@@ -1993,7 +1993,7 @@ function playPlaylistTrack(index) {
 
     async function searchYouTube(loadMore = false) {
 
-  const query = youtubeSearch.value.trim();
+  const query = loadMore ? youtubeCurrentQuery : youtubeSearch.value.trim();
 
   if (query.length < 2) {
 
