@@ -2225,11 +2225,15 @@ if (!data.results || data.results.length === 0) {
 
         youtubeSearchButton.disabled = false;
 
+        youtubeLoadMore.disabled = false;
+
       }
 
     }
 
     youtubeSearchButton.addEventListener("click", searchYouTube);
+
+    youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
 
     youtubeSearch.addEventListener("keydown", event => {
 
