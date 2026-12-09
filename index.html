@@ -2231,7 +2231,11 @@ if (!data.results || data.results.length === 0) {
 
     }
 
-    youtubeSearchButton.addEventListener("click", searchYouTube);
+    youtubeSearchButton.addEventListener("click", () => {
+
+  youtubeStatus.textContent = "Texto detectado: [" + youtubeSearch.value + "] Longitud: " + youtubeSearch.value.length;
+
+});
 
     youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
 
