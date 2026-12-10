@@ -315,12 +315,38 @@ youtubeUrl.search = new URLSearchParams({
       };
 
       results.sort((a, b) => getVideoPriority(b) - getVideoPriority(a));
+      
+      
+      const normalizeTitle = (title) => {
+        return (title || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\b(official music video|official video|official audio|video oficial|audio oficial|hd|4k)\b/gi, " ")
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim()
+          .replace(/\s+/g, " ");
+      };
+
+      const seenTitles = new Set();
+
+      const uniqueResults = results.filter(item => {
+        const key = normalizeTitle(item.title) + "|" + (item.artist || "").toLowerCase().trim();
+
+        if (!key || seenTitles.has(key)) {
+          return false;
+        }
+
+        seenTitles.add(key);
+        return true;
+      });
+
 
       return Response.json(
 
   {
 
-  results,
+  results: uniqueResults,
 
   nextPageToken: data.nextPageToken || null,
 
