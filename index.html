@@ -1190,6 +1190,28 @@ function playYouTubePlaylistTrack(videoId) {
 
     function continueSoundCloudPlayback() {
 
+        if (activeYouTubePlaybackMode === "search") {
+
+    if (
+
+      activeYouTubePlayer &&
+
+      typeof activeYouTubePlayer.playVideo === "function"
+
+    ) {
+
+      activeYouTubePlayer.playVideo();
+
+    } else {
+
+      alert("El reproductor de YouTube todavía no está preparado.");
+
+    }
+
+    return;
+
+  }
+
   const playlist = playlists.find(
 
     item => item.id === currentPlaylistId
