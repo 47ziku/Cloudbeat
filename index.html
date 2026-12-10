@@ -2607,6 +2607,12 @@ navButtons.forEach(button => {
 
     const selectedTab = button.dataset.tab;
 
+    if (selectedTab === "youtube") {
+
+  prepareYouTubePlayer();
+
+}
+
     tabPanels.forEach(panel => {
 
       panel.classList.toggle(
