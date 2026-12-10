@@ -185,6 +185,10 @@ youtubeUrl.search = new URLSearchParams({
   type: "video",
 
   videoCategoryId: "10",
+  
+    regionCode: "ES",
+
+  relevanceLanguage: "es",
 
   maxResults: "50",
 
