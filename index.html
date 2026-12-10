@@ -2021,6 +2021,8 @@ function playPlaylistTrack(index) {
 
   const track = playlist.tracks[index];
 
+  activeYouTubePlaybackMode = "playlist";
+
   activePlaylistPlaybackToken++;
 
   currentPlaylistId = playlist.id;
