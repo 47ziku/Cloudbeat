@@ -247,6 +247,20 @@
     }
 
     .track-info small { color: var(--muted); font-size: 11px; }
+    
+    
+    .track-badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #30231e;
+      color: #ffad75;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
 
     .track-actions { display: flex; gap: 7px; }
 
@@ -2256,7 +2270,37 @@ activeYouTubeSearchQueue.push({
           const artist = document.createElement("small");
 
           artist.textContent = track.artist;
+          
+          
+          const badge = document.createElement("span");
+          badge.className = "track-badge";
 
+          const lowerTitle = track.title.toLowerCase();
+          const lowerChannel = track.artist.toLowerCase();
+
+          let badgeLabel = "";
+
+          if (/\b(official music video|official video|official audio|video oficial|vídeo oficial|audio oficial)\b/i.test(lowerTitle)) {
+            badgeLabel = "OFICIAL";
+          } else if (/\bvevo\b/i.test(lowerChannel)) {
+            badgeLabel = "VEVO";
+          } else if (/\btopic\b/i.test(lowerChannel)) {
+            badgeLabel = "TOPIC";
+          } else if (/\b(remix)\b/i.test(lowerTitle)) {
+            badgeLabel = "REMIX";
+          } else if (/\b(cover)\b/i.test(lowerTitle)) {
+            badgeLabel = "COVER";
+          } else if (/\b(live|en directo)\b/i.test(lowerTitle)) {
+            badgeLabel = "DIRECTO";
+          } else if (/\b(acoustic|acústico|acustico)\b/i.test(lowerTitle)) {
+            badgeLabel = "ACÚSTICO";
+          }
+
+          if (badgeLabel) {
+            badge.textContent = badgeLabel;
+            info.appendChild(badge);
+          }
+          
           info.append(title, artist);
 
           const play = document.createElement("button");
