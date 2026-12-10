@@ -990,6 +990,8 @@ function loadYouTubeIframeApi() {
 
 }
 
+    loadYouTubeIframeApi().catch(() => {});
+
 function loadSoundCloudWidgetApi() {
 
   if (window.SC && window.SC.Widget) {
