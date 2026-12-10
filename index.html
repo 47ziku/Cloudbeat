@@ -1108,7 +1108,7 @@ function playYouTubePlaylistTrack(videoId) {
 
       document.body.classList.add("player-active");
 
-      if (
+            if (
 
         activeYouTubePlayer &&
 
@@ -1116,11 +1116,13 @@ function playYouTubePlaylistTrack(videoId) {
 
       ) {
 
-        stickyPlayer.innerHTML = "";
+        activeYouTubePlayer.loadVideoById({
 
-        stickyPlayer.appendChild(youtubePlayer);
+          videoId: videoId,
 
-        activeYouTubePlayer.loadVideoById(videoId);
+          startSeconds: 0
+
+        });
 
         return;
 
