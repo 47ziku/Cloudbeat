@@ -1,10 +1,33 @@
+
+
 {
+
   "$schema": "node_modules/wrangler/config-schema.json",
+
   "name": "cloudbeat-youtube",
+
   "main": "./worker.js",
+
   "compatibility_date": "2026-12-07",
+
   "workers_dev": true,
+
+  "kv_namespaces": [
+
+    {
+
+      "binding": "YOUTUBE_QUOTA",
+
+      "id": "83faa86a2ced409686b80a7bb3c55640"
+
+    }
+
+  ],
+
   "observability": {
+
     "enabled": true
+
   }
+
 }
