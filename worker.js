@@ -308,7 +308,13 @@ youtubeUrl.search = new URLSearchParams({
 
       return Response.json(
 
-        { error: "Error al conectar con YouTube" },
+        {
+
+          error: "Error al conectar con YouTube",
+
+          detalle: error.message
+
+        },
 
         { status: 500, headers: corsHeaders }
 
