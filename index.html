@@ -2137,6 +2137,20 @@ if (!data.results || data.results.length === 0) {
 
         data.results.forEach(track => {
 
+         const queueIndex = activeYouTubeSearchQueue.length;
+
+activeYouTubeSearchQueue.push({
+
+  videoId: track.videoId,
+
+  title: track.title,
+
+  artist: track.artist,
+
+  thumbnail: track.thumbnail
+
+}); 
+
           const row = document.createElement("div");
 
           row.className = "track";
