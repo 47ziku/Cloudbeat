@@ -289,6 +289,32 @@ youtubeUrl.search = new URLSearchParams({
                      item.snippet.thumbnails?.default?.url || ""
 
         }));
+        
+      const getVideoPriority = (item) => {
+        const title = item.title || "";
+        const channel = item.artist || "";
+        let score = 0;
+
+        if (/\b(official music video|official video|official audio|video oficial|vídeo oficial|audio oficial)\b/i.test(title)) {
+          score += 5;
+        }
+
+        if (/\bvevo\b/i.test(channel)) {
+          score += 3;
+        }
+
+        if (/\btopic\b/i.test(channel)) {
+          score += 2;
+        }
+
+        if (/\b(remix|cover|karaoke|nightcore|sped up|slowed|live|en directo)\b/i.test(title)) {
+          score -= 2;
+        }
+
+        return score;
+      };
+
+      results.sort((a, b) => getVideoPriority(b) - getVideoPriority(a));
 
       return Response.json(
 
