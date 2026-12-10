@@ -2369,15 +2369,66 @@ activeYouTubeSearchQueue.push({
 
     }
 
-    youtubeSearchButton.addEventListener("click", () => searchYouTube());
+    youtubeSearchButton.addEventListener("click", () => {
+
+  clearTimeout(youtubeSearchTimer);
+
+  const query = youtubeSearch.value.trim();
+
+  if (query.length >= 3 && query === youtubeLastAutoQuery) return;
+
+  if (query.length >= 3) {
+    youtubeLastAutoQuery = query;
+  }
+
+  searchYouTube();
+
+});
 
     youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
+    
+    youtubeSearch.addEventListener("input", () => {
+
+  clearTimeout(youtubeSearchTimer);
+
+  const query = youtubeSearch.value.trim();
+
+  if (query.length < 3) {
+    youtubeLastAutoQuery = "";
+    return;
+  }
+
+  youtubeSearchTimer = setTimeout(() => {
+
+    if (query === youtubeLastAutoQuery) return;
+
+    youtubeLastAutoQuery = query;
+
+    searchYouTube();
+
+  }, 900);
+
+});
 
     youtubeSearch.addEventListener("keydown", event => {
 
-      if (event.key === "Enter") searchYouTube();
+  if (event.key === "Enter") {
 
-    });
+    clearTimeout(youtubeSearchTimer);
+
+    const query = youtubeSearch.value.trim();
+
+    if (query.length >= 3 && query === youtubeLastAutoQuery) return;
+
+    if (query.length >= 3) {
+      youtubeLastAutoQuery = query;
+    }
+
+    searchYouTube();
+
+  }
+
+});
 
     
 
