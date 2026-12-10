@@ -934,6 +934,12 @@ let soundCloudWidgetApiPromise = null;
 
 let activePlaylistPlaybackToken = 0;
 
+    let activeYouTubeSearchQueue = [];
+
+let activeYouTubeSearchIndex = -1;
+
+let activeYouTubePlaybackMode = "playlist";
+
     let activeSoundCloudWidget = null;
 
 let activeSoundCloudWidgetReady = false;
@@ -1033,6 +1039,38 @@ function loadSoundCloudWidgetApi() {
 }
 
 function handlePlaylistTrackEnded() {
+
+  if (activeYouTubePlaybackMode === "search") {
+
+    if (activeYouTubeSearchQueue.length === 0) {
+
+      return;
+
+    }
+
+    if (repeatMode === "one") {
+
+      playYouTubeSearchTrack(activeYouTubeSearchIndex);
+
+      return;
+
+    }
+
+    const nextIndex = activeYouTubeSearchIndex + 1;
+
+    if (nextIndex < activeYouTubeSearchQueue.length) {
+
+      playYouTubeSearchTrack(nextIndex);
+
+    } else {
+
+      statusText.textContent = "La reproducción de los resultados ha terminado.";
+
+    }
+
+    return;
+
+  }
 
   if (repeatMode === "one") {
 
