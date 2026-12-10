@@ -1088,6 +1088,8 @@ function handlePlaylistTrackEnded() {
 
     // REPRODUCTOR YOUTUBE PARA PLAYLISTS
 
+
+
 function playYouTubePlaylistTrack(videoId) {
 
   loadYouTubeIframeApi()
@@ -1095,6 +1097,34 @@ function playYouTubePlaylistTrack(videoId) {
     .then(() => {
 
       const playbackToken = activePlaylistPlaybackToken;
+
+      if (playbackToken !== activePlaylistPlaybackToken) {
+
+        return;
+
+      }
+
+      stickyPlayer.classList.add("active");
+
+      document.body.classList.add("player-active");
+
+      if (
+
+        activeYouTubePlayer &&
+
+        typeof activeYouTubePlayer.loadVideoById === "function"
+
+      ) {
+
+        stickyPlayer.innerHTML = "";
+
+        stickyPlayer.appendChild(youtubePlayer);
+
+        activeYouTubePlayer.loadVideoById(videoId);
+
+        return;
+
+      }
 
       youtubePlayer.innerHTML = "";
 
@@ -1109,10 +1139,6 @@ function playYouTubePlaylistTrack(videoId) {
       youtubePlayer.appendChild(playerContainer);
 
       stickyPlayer.innerHTML = "";
-
-      stickyPlayer.classList.add("active");
-
-      document.body.classList.add("player-active");
 
       stickyPlayer.appendChild(youtubePlayer);
 
@@ -1135,12 +1161,6 @@ function playYouTubePlaylistTrack(videoId) {
         events: {
 
           onStateChange: (event) => {
-
-            if (playbackToken !== activePlaylistPlaybackToken) {
-
-              return;
-
-            }
 
             if (event.data === YT.PlayerState.ENDED) {
 
