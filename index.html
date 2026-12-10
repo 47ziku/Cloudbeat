@@ -2603,6 +2603,8 @@ function prepareYouTubePlayer() {
 
     stickyPlayer.appendChild(youtubePlayer);
 
+    stickyPlayer.classList.add("active");
+
     activeYouTubePlayer = new YT.Player("youtubePlaylistPlayer", {
 
       width: "100%",
