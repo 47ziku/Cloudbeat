@@ -1092,6 +1092,30 @@ function handlePlaylistTrackEnded() {
 
 function playYouTubePlaylistTrack(videoId) {
 
+  if (
+
+    activeYouTubePlayer &&
+
+    typeof activeYouTubePlayer.loadVideoById === "function"
+
+  ) {
+
+    stickyPlayer.classList.add("active");
+
+    document.body.classList.add("player-active");
+
+    activeYouTubePlayer.loadVideoById({
+
+      videoId: videoId,
+
+      startSeconds: 0
+
+    });
+
+    return;
+
+  }
+
   loadYouTubeIframeApi()
 
     .then(() => {
