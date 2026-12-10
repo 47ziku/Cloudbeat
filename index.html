@@ -1164,6 +1164,30 @@ function playYouTubePlaylistTrack(videoId) {
 
 }
 
+    function playYouTubeSearchTrack(index) {
+
+  const track = activeYouTubeSearchQueue[index];
+
+  if (!track || !track.videoId) {
+
+    return;
+
+  }
+
+  activeYouTubePlaybackMode = "search";
+
+  activeYouTubeSearchIndex = index;
+
+  activePlaylistPlaybackToken++;
+
+  nowPlayingTitle.textContent = track.title;
+
+  playlistControls.classList.add("active");
+
+  playYouTubePlaylistTrack(track.videoId);
+
+}
+
     function continueSoundCloudPlayback() {
 
   const playlist = playlists.find(
