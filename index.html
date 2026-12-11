@@ -1243,6 +1243,8 @@ function playYouTubePlaylistTrack(videoId) {
   activePlaylistPlaybackToken++;
 
   nowPlayingTitle.textContent = track.title;
+  
+  updateCloudBeatMediaSession(track.title, track.artist);
 
   playlistControls.classList.add("active");
 
