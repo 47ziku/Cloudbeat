@@ -1105,6 +1105,12 @@ function handlePlaylistTrackEnded() {
 
 
 function playYouTubePlaylistTrack(videoId) {
+  
+  // ACTIVAR SESIÓN DE AUDIO PARA REPRODUCCIÓN
+  if ("audioSession" in navigator) {
+    navigator.audioSession.type = "playback";
+    
+  }
 
   if (
 
