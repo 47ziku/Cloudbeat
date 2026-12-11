@@ -2093,6 +2093,20 @@ const playlistControls = document.getElementById("playlistControls");
 
 const nowPlayingTitle = document.getElementById("nowPlayingTitle");
 
+function updateCloudBeatMediaSession(title, artist = "CloudBeat") {
+  if (!("mediaSession" in navigator)) {
+    return;
+  }
+
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: title || "CloudBeat",
+    artist: artist || "CloudBeat",
+    album: "CloudBeat"
+  });
+
+  navigator.mediaSession.playbackState = "playing";
+}
+
 function playPlaylistTrack(index) {
 
   const playlist = playlists.find(
