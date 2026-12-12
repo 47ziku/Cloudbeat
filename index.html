@@ -812,6 +812,14 @@ body {
 
   <script>
   
+  try {
+  if ("audioSession" in navigator) {
+    navigator.audioSession.type = "playback";
+  }
+} catch (error) {
+  console.warn("Audio Session no disponible:", error);
+}
+  
     const urlInput = document.getElementById("soundcloudUrl");
 
     const player = document.getElementById("player");
