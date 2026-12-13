@@ -184,7 +184,7 @@ youtubeUrl.search = new URLSearchParams({
 
   type: url.pathname === "/search-playlists" ? "playlist" : "video",
 
-  videoCategoryId: "10",
+  ...(url.pathname === "/search" ? { videoCategoryId: "10" } : {}),
 
   regionCode: "ES",
 
