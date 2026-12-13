@@ -122,7 +122,7 @@ export default {
 
     }
     
-    if (url.pathname !== "/search") {
+    if (!["/search", "/search-playlists"].includes(url.pathname)) {
 
       return new Response("CloudBeat YouTube API activa", {
 
