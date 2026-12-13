@@ -182,7 +182,7 @@ youtubeUrl.search = new URLSearchParams({
 
   part: "snippet",
 
-  type: "video",
+  type: url.pathname === "/search-playlists" ? "playlist" : "video",
 
   videoCategoryId: "10",
 
