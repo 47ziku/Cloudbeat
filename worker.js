@@ -357,7 +357,7 @@ const channels = (data.items || [])
 
   {
 
-  results: uniqueResults,
+  results: url.pathname === "/search-playlists" ? playlists : uniqueResults,
 
   nextPageToken: data.nextPageToken || null,
 
