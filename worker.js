@@ -185,8 +185,8 @@ youtubeUrl.search = new URLSearchParams({
   type: "video",
 
   videoCategoryId: "10",
-  
-    regionCode: "ES",
+
+  regionCode: "ES",
 
   relevanceLanguage: "es",
 
@@ -273,22 +273,33 @@ youtubeUrl.search = new URLSearchParams({
       }
 
       const results = (data.items || [])
+  .filter(item => item.id?.videoId)
+  .map(item => ({
+    videoId: item.id.videoId,
+    title: item.snippet.title,
+    artist: item.snippet.channelTitle,
+    thumbnail: item.snippet.thumbnails?.medium?.url ||
+               item.snippet.thumbnails?.default?.url || ""
+  }));
 
-        .filter(item => item.id?.videoId)
+const playlists = (data.items || [])
+  .filter(item => item.id?.playlistId)
+  .map(item => ({
+    playlistId: item.id.playlistId,
+    title: item.snippet.title,
+    artist: item.snippet.channelTitle,
+    thumbnail: item.snippet.thumbnails?.medium?.url ||
+               item.snippet.thumbnails?.default?.url || ""
+  }));
 
-        .map(item => ({
-
-          videoId: item.id.videoId,
-
-          title: item.snippet.title,
-
-          artist: item.snippet.channelTitle,
-
-          thumbnail: item.snippet.thumbnails?.medium?.url ||
-
-                     item.snippet.thumbnails?.default?.url || ""
-
-        }));
+const channels = (data.items || [])
+  .filter(item => item.id?.channelId)
+  .map(item => ({
+    channelId: item.id.channelId,
+    title: item.snippet.title,
+    thumbnail: item.snippet.thumbnails?.medium?.url ||
+               item.snippet.thumbnails?.default?.url || ""
+  }));
         
       const getVideoPriority = (item) => {
         const title = item.title || "";
