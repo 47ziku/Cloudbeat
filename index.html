@@ -2234,8 +2234,13 @@ function playPlaylistTrack(index) {
       searchUrl += "&pageToken=" + encodeURIComponent(youtubeNextPageToken);
 
     }
+    
+    console.log("CLOUDBEAT ENVÍA PETICIÓN:", searchUrl);
+console.log("INICIO DE FETCH");
 
     const response = await fetch(searchUrl);
+    
+    console.log("FETCH RESPONDIDO:", response.status);
 
         if (!response.ok) {
 
