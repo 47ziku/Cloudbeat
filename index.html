@@ -2380,6 +2380,12 @@ const videoKeywords = /\b(official music video|music video|video oficial|vídeo 
 row.dataset.category = videoKeywords.test(track.title) ? "videos" : "songs";
 row.dataset.artist = track.artist;
 
+row.style.display =
+  youtubeActiveFilter === "all" ||
+  row.dataset.category === youtubeActiveFilter
+    ? ""
+    : "none";
+
           let badgeLabel = "";
 
           if (/\b(official music video|official video|official audio|video oficial|vídeo oficial|audio oficial)\b/i.test(lowerTitle)) {
