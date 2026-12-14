@@ -2619,6 +2619,25 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
   button.addEventListener("click", async () => {
 
     const filter = button.dataset.filter;
+    
+    if (filter === "playlists") {
+
+  youtubeActiveFilter = "playlists";
+
+  youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  youtubeResults.querySelectorAll(".track").forEach(row => {
+    row.style.display = "none";
+  });
+
+  await searchYouTubePlaylists();
+
+  return;
+}
 
     if (filter === "artists") {
   youtubeStatus.textContent = "La categoría Artistas se activará en el siguiente paso.";
