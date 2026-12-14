@@ -2618,6 +2618,66 @@ youtubeResults.appendChild(playAllButton);
 
 }
     
+    // CARGAR SIGUIENTE PÁGINA DE UNA LISTA
+async function loadNextYouTubePlaylistPage() {
+
+  if (
+    !activeYouTubePlaylistId ||
+    !activeYouTubePlaylistNextPageToken ||
+    loadingYouTubePlaylistPage
+  ) {
+    return false;
+  }
+
+  loadingYouTubePlaylistPage = true;
+
+  try {
+
+    const url =
+      "https://cloudbeat-youtube.atziku.workers.dev/playlist-items?playlistId=" +
+      encodeURIComponent(activeYouTubePlaylistId) +
+      "&pageToken=" +
+      encodeURIComponent(activeYouTubePlaylistNextPageToken);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("No se pudo cargar la siguiente página");
+    }
+
+    const data = await response.json();
+
+    const newTracks = data.results || [];
+
+    activeYouTubeSearchQueue.push(...newTracks);
+
+    activeYouTubePlaylistNextPageToken =
+      data.nextPageToken || null;
+
+    youtubeQuotaStatus.textContent =
+      "Cuota diaria: " + data.quotaUsed + " de " +
+      data.quotaLimit + " búsquedas utilizadas";
+
+    youtubeStatus.textContent =
+      "Canciones cargadas: " +
+      activeYouTubeSearchQueue.length;
+
+    return newTracks.length > 0;
+
+  } catch (error) {
+
+    youtubeStatus.textContent =
+      "Error al cargar más canciones: " + error.message;
+
+    return false;
+
+  } finally {
+
+    loadingYouTubePlaylistPage = false;
+
+  }
+
+}
     
 // BUSCAR LISTAS DE YOUTUBE
 async function searchYouTubePlaylists(loadMore = false) {
