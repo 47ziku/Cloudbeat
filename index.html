@@ -2657,6 +2657,8 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
     if (filter === "playlists") {
 
   youtubeActiveFilter = "playlists";
+  
+    youtubeLoadMore.textContent = "Mostrar más listas";
 
   youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
     item.classList.remove("active");
@@ -2679,6 +2681,8 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
 }
 
     youtubeActiveFilter = filter;
+    
+    youtubeLoadMore.textContent = "Mostrar más canciones";
 
     youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
       item.classList.remove("active");
