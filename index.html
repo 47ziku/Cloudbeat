@@ -1124,15 +1124,33 @@ function handlePlaylistTrackEnded() {
 
     const nextIndex = activeYouTubeSearchIndex + 1;
 
-    if (nextIndex < activeYouTubeSearchQueue.length) {
+if (nextIndex < activeYouTubeSearchQueue.length) {
 
-      playYouTubeSearchTrack(nextIndex);
+  playYouTubeSearchTrack(nextIndex);
 
-    } else {
+} else if (activeYouTubePlaylistNextPageToken) {
 
-      statusText.textContent = "La reproducción de los resultados ha terminado.";
+  (async () => {
+
+    const loaded = await loadNextYouTubePlaylistPage();
+
+    if (loaded) {
+
+      const nextTrackIndex = activeYouTubeSearchIndex + 1;
+
+      if (nextTrackIndex < activeYouTubeSearchQueue.length) {
+        playYouTubeSearchTrack(nextTrackIndex);
+      }
 
     }
+
+  })();
+
+} else {
+
+  statusText.textContent = "La reproducción de los resultados ha terminado.";
+
+}
 
     return;
 
