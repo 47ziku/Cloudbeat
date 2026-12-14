@@ -695,11 +695,23 @@ body {
 
         <div id="youtubeResults"></div>
 
-        <button id="youtubeLoadMore" class="main-button" style="display:none;">
+        <div id="youtubePaginationControls" style="display:flex; gap:8px; width:100%;">
 
-          Mostrar más canciones
+  <button id="youtubeLoadMore" class="main-button"
+    style="display:none; flex:1; min-width:0;">
 
-        </button>
+    Más listas
+
+  </button>
+
+  <button id="youtubeLoadPlaylistItems" class="main-button"
+    style="display:none; flex:1; min-width:0;">
+
+    Añadir más
+
+  </button>
+
+</div>
 
         <div id="youtubePlayer"></div>
 
