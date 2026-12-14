@@ -2671,7 +2671,43 @@ async function loadNextYouTubePlaylistPage() {
 
     const newTracks = data.results || [];
 
-    activeYouTubeSearchQueue.push(...newTracks);
+    // GUARDAR LA POSICIÓN DE LAS NUEVAS CANCIONES
+const firstNewTrackIndex = activeYouTubeSearchQueue.length;
+
+// AÑADIR LAS CANCIONES A LA COLA
+activeYouTubeSearchQueue.push(...newTracks);
+
+// MOSTRAR LAS NUEVAS CANCIONES EN PANTALLA
+newTracks.forEach((track, position) => {
+
+  const index = firstNewTrackIndex + position;
+
+  const row = document.createElement("div");
+  row.className = "track";
+
+  const info = document.createElement("div");
+  info.className = "track-info";
+
+  const title = document.createElement("strong");
+  title.textContent = track.title;
+
+  const artist = document.createElement("small");
+  artist.textContent = track.artist;
+
+  info.append(title, artist);
+
+  const play = document.createElement("button");
+  play.className = "small-button";
+  play.textContent = "▶";
+
+  play.addEventListener("click", () => {
+    playYouTubeSearchTrack(index);
+  });
+
+  row.append(info, play);
+  youtubeResults.appendChild(row);
+
+});
 
     activeYouTubePlaylistNextPageToken =
       data.nextPageToken || null;
