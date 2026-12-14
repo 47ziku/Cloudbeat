@@ -2274,6 +2274,10 @@ function playPlaylistTrack(index) {
   }
 
   if (!loadMore) {
+    
+    activeYouTubePlaylistId = null;
+activeYouTubePlaylistNextPageToken = null;
+loadingYouTubePlaylistPage = false;
 
     youtubeCurrentQuery = query;
 
