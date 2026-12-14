@@ -2521,6 +2521,80 @@ row.style.display =
 
     }
     
+    // ABRIR Y CARGAR CANCIONES DE UNA LISTA
+async function openYouTubePlaylist(playlist) {
+
+  youtubeStatus.textContent = "Cargando canciones de la lista...";
+
+  youtubeResults.innerHTML = "";
+
+  try {
+
+    const url =
+      "https://cloudbeat-youtube.atziku.workers.dev/playlist-items?playlistId=" +
+      encodeURIComponent(playlist.playlistId);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    youtubeQuotaStatus.textContent =
+      "Cuota diaria: " + data.quotaUsed + " de " +
+      data.quotaLimit + " búsquedas utilizadas";
+
+    activeYouTubeSearchQueue = data.results || [];
+    activeYouTubeSearchIndex = -1;
+
+    if (activeYouTubeSearchQueue.length === 0) {
+      youtubeStatus.textContent = "Esta lista no contiene canciones disponibles.";
+      return;
+    }
+
+    youtubeStatus.textContent =
+      "Canciones de la lista: " + activeYouTubeSearchQueue.length;
+
+    activeYouTubeSearchQueue.forEach((track, index) => {
+
+      const row = document.createElement("div");
+      row.className = "track";
+
+      const info = document.createElement("div");
+      info.className = "track-info";
+
+      const title = document.createElement("strong");
+      title.textContent = track.title;
+
+      const artist = document.createElement("small");
+      artist.textContent = track.artist;
+
+      info.append(title, artist);
+
+      const play = document.createElement("button");
+      play.className = "small-button";
+      play.textContent = "▶";
+
+      play.addEventListener("click", () => {
+        playYouTubeSearchTrack(index);
+      });
+
+      row.append(info, play);
+      youtubeResults.appendChild(row);
+
+    });
+
+  } catch (error) {
+
+    youtubeStatus.textContent =
+      "No se pudo abrir la lista: " + error.message;
+
+  }
+
+}
+    
     
 // BUSCAR LISTAS DE YOUTUBE
 async function searchYouTubePlaylists(loadMore = false) {
