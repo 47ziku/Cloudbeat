@@ -2599,6 +2599,8 @@ async function searchYouTubePlaylists(loadMore = false) {
     youtubeStatus.textContent =
       "Listas encontradas: " + youtubeAllPlaylists.length;
 
+    youtubeLoadMore.textContent = "Mostrar más listas";
+    
     youtubeLoadMore.style.display =
       youtubePlaylistNextPageToken ? "" : "none";
 
@@ -2630,6 +2632,11 @@ async function searchYouTubePlaylists(loadMore = false) {
 
     
 youtubeLoadMore.addEventListener("click", () => {
+  
+    youtubeLoadMore.textContent =
+    youtubeActiveFilter === "playlists"
+      ? "Mostrar más listas"
+      : "Mostrar más canciones";
 
   if (youtubeActiveFilter === "playlists") {
     searchYouTubePlaylists(true);
