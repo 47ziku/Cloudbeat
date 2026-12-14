@@ -2628,7 +2628,17 @@ async function searchYouTubePlaylists(loadMore = false) {
 
 });
 
-    youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
+    
+youtubeLoadMore.addEventListener("click", () => {
+
+  if (youtubeActiveFilter === "playlists") {
+    searchYouTubePlaylists(true);
+  } else {
+    searchYouTube(true);
+  }
+
+});
+
     
     // FILTROS DE RESULTADOS
 youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
