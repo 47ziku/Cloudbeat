@@ -2616,14 +2616,14 @@ async function searchYouTubePlaylists() {
     // FILTROS DE RESULTADOS
 youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
 
     const filter = button.dataset.filter;
 
-    if (filter === "playlists" || filter === "artists") {
-      youtubeStatus.textContent = "Esta categoría se activará en el siguiente paso.";
-      return;
-    }
+    if (filter === "artists") {
+  youtubeStatus.textContent = "La categoría Artistas se activará en el siguiente paso.";
+  return;
+}
 
     youtubeActiveFilter = filter;
 
