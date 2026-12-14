@@ -2521,20 +2521,32 @@ row.style.display =
 
     }
     
-    // BUSCAR LISTAS DE YOUTUBE
-async function searchYouTubePlaylists() {
+    
+// BUSCAR LISTAS DE YOUTUBE
+async function searchYouTubePlaylists(loadMore = false) {
 
   const query = youtubeCurrentQuery;
 
   if (!query) return;
 
+  if (!loadMore) {
+    youtubePlaylistNextPageToken = null;
+    youtubeAllPlaylists = [];
+    youtubeResults.querySelectorAll('[data-category="playlists"]')
+      .forEach(row => row.remove());
+  }
+
   youtubeStatus.textContent = "Buscando listas...";
 
   try {
 
-    const url =
+    let url =
       "https://cloudbeat-youtube.atziku.workers.dev/search-playlists?q=" +
       encodeURIComponent(query);
+
+    if (loadMore && youtubePlaylistNextPageToken) {
+      url += "&pageToken=" + encodeURIComponent(youtubePlaylistNextPageToken);
+    }
 
     const response = await fetch(url);
 
@@ -2548,12 +2560,13 @@ async function searchYouTubePlaylists() {
       "Cuota diaria: " + data.quotaUsed + " de " +
       data.quotaLimit + " búsquedas utilizadas";
 
-    youtubeAllPlaylists = data.results || [];
+    youtubePlaylistNextPageToken = data.nextPageToken || null;
 
-    youtubeResults.querySelectorAll('[data-category="playlists"]')
-      .forEach(row => row.remove());
+    const newPlaylists = data.results || [];
 
-    youtubeAllPlaylists.forEach(playlist => {
+    youtubeAllPlaylists = youtubeAllPlaylists.concat(newPlaylists);
+
+    newPlaylists.forEach(playlist => {
 
       const row = document.createElement("div");
       row.className = "track";
@@ -2586,6 +2599,9 @@ async function searchYouTubePlaylists() {
     youtubeStatus.textContent =
       "Listas encontradas: " + youtubeAllPlaylists.length;
 
+    youtubeLoadMore.style.display =
+      youtubePlaylistNextPageToken ? "" : "none";
+
   } catch (error) {
 
     youtubeStatus.textContent =
@@ -2594,6 +2610,7 @@ async function searchYouTubePlaylists() {
   }
 
 }
+
 
     youtubeSearchButton.addEventListener("click", () => {
 
