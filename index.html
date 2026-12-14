@@ -2533,6 +2533,39 @@ row.dataset.artist = track.artist;
 
     youtubeLoadMore.addEventListener("click", () => searchYouTube(true));
     
+    // FILTROS DE RESULTADOS
+youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const filter = button.dataset.filter;
+
+    if (filter === "playlists" || filter === "artists") {
+      youtubeStatus.textContent = "Esta categoría se activará en el siguiente paso.";
+      return;
+    }
+
+    youtubeActiveFilter = filter;
+
+    youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    youtubeResults.querySelectorAll(".track").forEach(row => {
+
+      row.style.display =
+        filter === "all" || row.dataset.category === filter
+          ? ""
+          : "none";
+
+    });
+
+  });
+
+});
+    
     youtubeSearch.addEventListener("input", () => {
 
   clearTimeout(youtubeSearchTimer);
