@@ -2546,6 +2546,11 @@ async function openYouTubePlaylist(playlist) {
     }
 
     const data = await response.json();
+    
+    // GUARDAR DATOS PARA CARGAR MÁS CANCIONES
+activeYouTubePlaylistId = playlist.playlistId;
+activeYouTubePlaylistNextPageToken = data.nextPageToken || null;
+loadingYouTubePlaylistPage = false;
 
     youtubeQuotaStatus.textContent =
       "Cuota diaria: " + data.quotaUsed + " de " +
