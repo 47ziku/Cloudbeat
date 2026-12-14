@@ -2590,9 +2590,16 @@ async function searchYouTubePlaylists(loadMore = false) {
       artist.textContent = playlist.artist;
 
       info.append(title, artist);
-      row.append(image, info);
+row.append(image, info);
 
-      youtubeResults.appendChild(row);
+// ABRIR LISTA AL PULSAR SOBRE ELLA
+row.style.cursor = "pointer";
+
+row.addEventListener("click", () => {
+  openYouTubePlaylist(playlist);
+});
+
+youtubeResults.appendChild(row);
 
     });
 
