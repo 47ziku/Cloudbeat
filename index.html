@@ -2373,6 +2373,12 @@ activeYouTubeSearchQueue.push({
 
           const lowerTitle = track.title.toLowerCase();
           const lowerChannel = track.artist.toLowerCase();
+          
+          // Clasificación inicial de canciones y vídeos
+const videoKeywords = /\b(official music video|music video|video oficial|vídeo oficial|videoclip|live|en directo)\b/i;
+
+row.dataset.category = videoKeywords.test(track.title) ? "videos" : "songs";
+row.dataset.artist = track.artist;
 
           let badgeLabel = "";
 
