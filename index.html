@@ -2556,6 +2556,19 @@ async function openYouTubePlaylist(playlist) {
 
     youtubeStatus.textContent =
       "Canciones de la lista: " + activeYouTubeSearchQueue.length;
+      
+      // BOTÓN PARA REPRODUCIR TODA LA LISTA
+const playAllButton = document.createElement("button");
+
+playAllButton.type = "button";
+playAllButton.className = "main-button";
+playAllButton.textContent = "▶ Reproducir toda la lista";
+
+playAllButton.addEventListener("click", () => {
+  playYouTubeSearchTrack(0);
+});
+
+youtubeResults.appendChild(playAllButton);
 
     activeYouTubeSearchQueue.forEach((track, index) => {
 
