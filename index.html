@@ -2520,6 +2520,80 @@ row.style.display =
       }
 
     }
+    
+    // BUSCAR LISTAS DE YOUTUBE
+async function searchYouTubePlaylists() {
+
+  const query = youtubeCurrentQuery;
+
+  if (!query) return;
+
+  youtubeStatus.textContent = "Buscando listas...";
+
+  try {
+
+    const url =
+      "https://cloudbeat-youtube.atziku.workers.dev/search-playlists?q=" +
+      encodeURIComponent(query);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    youtubeQuotaStatus.textContent =
+      "Cuota diaria: " + data.quotaUsed + " de " +
+      data.quotaLimit + " búsquedas utilizadas";
+
+    youtubeAllPlaylists = data.results || [];
+
+    youtubeResults.querySelectorAll('[data-category="playlists"]')
+      .forEach(row => row.remove());
+
+    youtubeAllPlaylists.forEach(playlist => {
+
+      const row = document.createElement("div");
+      row.className = "track";
+      row.dataset.category = "playlists";
+
+      const image = document.createElement("img");
+      image.src = playlist.thumbnail;
+      image.alt = "";
+      image.style.width = "76px";
+      image.style.height = "57px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "8px";
+
+      const info = document.createElement("div");
+      info.className = "track-info";
+
+      const title = document.createElement("strong");
+      title.textContent = playlist.title;
+
+      const artist = document.createElement("small");
+      artist.textContent = playlist.artist;
+
+      info.append(title, artist);
+      row.append(image, info);
+
+      youtubeResults.appendChild(row);
+
+    });
+
+    youtubeStatus.textContent =
+      "Listas encontradas: " + youtubeAllPlaylists.length;
+
+  } catch (error) {
+
+    youtubeStatus.textContent =
+      "Error al buscar listas: " + error.message;
+
+  }
+
+}
 
     youtubeSearchButton.addEventListener("click", () => {
 
