@@ -2127,6 +2127,16 @@ document.getElementById("createPlaylistButton").addEventListener(
     const youtubeLoadMore = document.getElementById("youtubeLoadMore");
 
     let youtubeNextPageToken = null;
+    
+    
+// CONTROL DE RESULTADOS Y CATEGORÍAS
+let youtubePlaylistNextPageToken = null;
+
+let youtubeAllResults = [];
+let youtubeAllPlaylists = [];
+
+let youtubeActiveFilter = "all";
+
 
     let youtubeCurrentQuery = "";
     
