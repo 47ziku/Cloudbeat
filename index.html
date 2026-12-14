@@ -3057,7 +3057,7 @@ function prepareYouTubePlayer() {
 
     stickyPlayer.classList.add("active");
 
-    activeYouTubePlayer = new YT.Player("youtubePlaylistPlayer", {
+        activeYouTubePlayer = new YT.Player("youtubePlaylistPlayer", {
 
       width: "100%",
 
@@ -3068,6 +3068,20 @@ function prepareYouTubePlayer() {
         autoplay: 0,
 
         playsinline: 1
+
+      },
+
+      events: {
+
+        onStateChange: (event) => {
+
+          if (event.data === YT.PlayerState.ENDED) {
+
+            handlePlaylistTrackEnded();
+
+          }
+
+        }
 
       }
 
