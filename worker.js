@@ -143,6 +143,120 @@ export default {
       });
 
     }
+    
+    
+    // OBTENER CANCIONES DE UNA LISTA DE YOUTUBE
+    if (url.pathname === "/playlist-items") {
+
+      const playlistId = url.searchParams.get("playlistId") || "";
+      const pageToken = url.searchParams.get("pageToken") || "";
+
+      if (!/^[a-zA-Z0-9_-]{5,100}$/.test(playlistId)) {
+        return Response.json(
+          { error: "ID de lista no válido" },
+          { status: 400, headers: corsHeaders }
+        );
+      }
+
+      if (!env.YOUTUBE_API_KEY) {
+        return Response.json(
+          { error: "Falta configurar la clave de YouTube" },
+          { status: 500, headers: corsHeaders }
+        );
+      }
+
+      const playlistUrl = new URL(
+        "https://www.googleapis.com/youtube/v3/playlistItems"
+      );
+
+      playlistUrl.search = new URLSearchParams({
+        part: "snippet,contentDetails",
+        maxResults: "50",
+        playlistId: playlistId,
+        pageToken: pageToken,
+        key: env.YOUTUBE_API_KEY
+      }).toString();
+
+      try {
+
+        const pacificDate = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Los_Angeles",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+
+        const quotaKey = `youtube-search:${pacificDate}`;
+        const quotaLimit = 90;
+
+        const currentQuota = Number(
+          await env.YOUTUBE_QUOTA.get(quotaKey) || "0"
+        );
+
+        if (currentQuota >= quotaLimit) {
+          return Response.json(
+            {
+              error: "Límite diario de búsquedas alcanzado.",
+              quotaUsed: currentQuota,
+              quotaLimit
+            },
+            { status: 429, headers: corsHeaders }
+          );
+        }
+
+        const quotaUsed = currentQuota + 1;
+
+        await env.YOUTUBE_QUOTA.put(
+          quotaKey,
+          String(quotaUsed),
+          { expirationTtl: 172800 }
+        );
+
+        const response = await fetch(playlistUrl);
+        const data = await response.json();
+
+        if (!response.ok) {
+          return Response.json(
+            { error: "No se pudieron cargar las canciones de la lista" },
+            { status: 502, headers: corsHeaders }
+          );
+        }
+
+        const results = (data.items || [])
+          .map(item => {
+            const snippet = item.snippet || {};
+
+            return {
+              videoId: item.contentDetails?.videoId ||
+                       snippet.resourceId?.videoId || "",
+              title: snippet.title || "Vídeo sin título",
+              artist: snippet.videoOwnerChannelTitle ||
+                      snippet.channelTitle || "",
+              thumbnail: snippet.thumbnails?.medium?.url ||
+                         snippet.thumbnails?.high?.url ||
+                         snippet.thumbnails?.default?.url || ""
+            };
+          })
+          .filter(item => item.videoId);
+
+        return Response.json({
+          results,
+          nextPageToken: data.nextPageToken || null,
+          quotaUsed,
+          quotaLimit
+        }, { headers: corsHeaders });
+
+      } catch (error) {
+        return Response.json(
+          {
+            error: "Error al cargar las canciones de la lista",
+            detalle: error.message
+          },
+          { status: 500, headers: corsHeaders }
+        );
+      }
+    }
+
 
     const query = (url.searchParams.get("q") || "").trim();
 
