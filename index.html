@@ -157,6 +157,34 @@
     }
 
     .main-button { width: 100%; margin-top: 11px; }
+    
+    
+.youtube-filters {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 15px 0;
+  padding-bottom: 5px;
+}
+
+.youtube-filter {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border-radius: 20px;
+  background: #303039;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #44444f;
+  cursor: pointer;
+}
+
+.youtube-filter.active {
+  background: var(--orange);
+  color: #17120f;
+  border-color: var(--orange);
+}
+
 
     .section-title {
 
@@ -646,8 +674,7 @@ body {
 
           placeholder="Canción, artista o grupo">
 
-        <button type="button" class="main-button" id="youtubeSearchButton" onclick="document.getElementById('youtubeStatus').textContent='La pulsación llega al botón';">
-
+        <button type="button" class="main-button" id="youtubeSearchButton">
           🔎 Buscar canciones
 
         </button>
