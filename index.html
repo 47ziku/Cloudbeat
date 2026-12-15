@@ -2304,6 +2304,8 @@ function playPlaylistTrack(index) {
 activeYouTubePlaylistNextPageToken = null;
 loadingYouTubePlaylistPage = false;
 
+youtubeLoadPlaylistItems.style.display = "none";
+
     youtubeCurrentQuery = query;
 
     youtubeNextPageToken = null;
@@ -2598,6 +2600,10 @@ async function openYouTubePlaylist(playlist) {
 activeYouTubePlaylistId = playlist.playlistId;
 activeYouTubePlaylistNextPageToken = data.nextPageToken || null;
 loadingYouTubePlaylistPage = false;
+
+// MOSTRAR EL BOTÓN SI HAY MÁS CANCIONES
+youtubeLoadPlaylistItems.style.display =
+  activeYouTubePlaylistNextPageToken ? "block" : "none";
 
     youtubeQuotaStatus.textContent =
       "Cuota diaria: " + data.quotaUsed + " de " +
