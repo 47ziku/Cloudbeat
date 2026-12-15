@@ -2893,6 +2893,31 @@ youtubeLoadMore.addEventListener("click", () => {
 
 });
 
+// BOTÓN PARA AÑADIR 50 CANCIONES A LA LISTA ABIERTA
+youtubeLoadPlaylistItems.addEventListener("click", async () => {
+
+  if (
+    loadingYouTubePlaylistPage ||
+    !activeYouTubePlaylistNextPageToken
+  ) {
+    return;
+  }
+
+  youtubeLoadPlaylistItems.disabled = true;
+  youtubeLoadPlaylistItems.textContent = "Cargando...";
+
+  await loadNextYouTubePlaylistPage();
+
+  if (activeYouTubePlaylistNextPageToken) {
+    youtubeLoadPlaylistItems.textContent = "Añadir 50 canciones";
+    youtubeLoadPlaylistItems.style.display = "block";
+  } else {
+    youtubeLoadPlaylistItems.style.display = "none";
+  }
+
+  youtubeLoadPlaylistItems.disabled = false;
+
+});
     
     // FILTROS DE RESULTADOS
 youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
