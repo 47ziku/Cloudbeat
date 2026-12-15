@@ -2742,6 +2742,10 @@ newTracks.forEach((track, position) => {
 
     activeYouTubePlaylistNextPageToken =
       data.nextPageToken || null;
+      
+      // ACTUALIZAR BOTÓN DE CARGA MANUAL
+youtubeLoadPlaylistItems.style.display =
+  activeYouTubePlaylistNextPageToken ? "block" : "none";
 
     youtubeQuotaStatus.textContent =
       "Cuota diaria: " + data.quotaUsed + " de " +
