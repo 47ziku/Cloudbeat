@@ -2957,6 +2957,9 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
     youtubeActiveFilter = filter;
     
     youtubeLoadMore.textContent = "Ver más canciones";
+    
+    youtubeLoadMore.style.display =
+  youtubeNextPageToken ? "block" : "none";
 
     youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
       item.classList.remove("active");
