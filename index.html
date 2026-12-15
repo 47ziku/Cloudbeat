@@ -2844,7 +2844,7 @@ youtubeResults.appendChild(row);
     youtubeStatus.textContent =
       "Listas encontradas: " + youtubeAllPlaylists.length;
 
-    youtubeLoadMore.textContent = "Mostrar más listas";
+    youtubeLoadMore.textContent = "Ver más listas";
     
     youtubeLoadMore.style.display =
       youtubePlaylistNextPageToken ? "" : "none";
@@ -2927,7 +2927,7 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
 
     youtubeActiveFilter = filter;
     
-    youtubeLoadMore.textContent = "Mostrar más canciones";
+    youtubeLoadMore.textContent = "Ver más canciones";
 
     youtubeFilters.querySelectorAll(".youtube-filter").forEach(item => {
       item.classList.remove("active");
