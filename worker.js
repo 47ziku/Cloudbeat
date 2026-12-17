@@ -122,7 +122,73 @@ export default {
 
     }
     
-    if (!["/search", "/search-playlists", "/playlist-items"].includes(url.pathname)) {
+    
+    // SUGERENCIAS DE BÚSQUEDA DE YOUTUBE
+    if (url.pathname === "/suggest") {
+
+      if (request.method !== "GET") {
+        return Response.json(
+          { error: "Método no permitido" },
+          { status: 405, headers: corsHeaders }
+        );
+      }
+
+      const suggestionQuery = (url.searchParams.get("q") || "").trim();
+
+      if (suggestionQuery.length < 2 || suggestionQuery.length > 100) {
+        return Response.json(
+          { suggestions: [] },
+          { headers: corsHeaders }
+        );
+      }
+
+      try {
+        const suggestUrl = new URL(
+          "https://suggestqueries.google.com/complete/search"
+        );
+
+        suggestUrl.search = new URLSearchParams({
+          client: "firefox",
+          ds: "yt",
+          q: suggestionQuery
+        }).toString();
+
+        const response = await fetch(suggestUrl, {
+          headers: {
+            "User-Agent": "Mozilla/5.0"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("Servicio de sugerencias no disponible");
+        }
+
+        const data = await response.json();
+
+        const suggestions = Array.isArray(data[1])
+          ? data[1]
+              .filter(item => typeof item === "string")
+              .slice(0, 8)
+          : [];
+
+        return Response.json(
+          { suggestions },
+          { headers: corsHeaders }
+        );
+
+      } catch (error) {
+        return Response.json(
+          {
+            suggestions: [],
+            error: "No se pudieron obtener sugerencias"
+          },
+          { headers: corsHeaders }
+        );
+      }
+    }
+
+    
+    if (!["/search", "/search-playlists", "/playlist-items", "/suggest"].includes(url.pathname)) {
 
       return new Response("CloudBeat YouTube API activa", {
 
