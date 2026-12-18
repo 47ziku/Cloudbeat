@@ -1923,7 +1923,7 @@ function addYouTubeTrackToSelectedPlaylist(track, button = null) {
 }
 
 // AÑADIR O ELIMINAR CANCIONES DE LA PLAYLIST ACTIVA
-function toggleYouTubeTrackInCurrentPlaylist(track, action, button) {
+function toggleYouTubeTrackInCurrentPlaylist(track, action) {
 
   const currentPlaylist = playlists.find(
     item => item.id === currentPlaylistId
@@ -1931,7 +1931,7 @@ function toggleYouTubeTrackInCurrentPlaylist(track, action, button) {
 
   if (!currentPlaylist) {
     alert("Primero reproduce una canción de una playlist de tu Biblioteca.");
-    return;
+    return false;
   }
 
   const trackIndex = currentPlaylist.tracks.findIndex(
@@ -1944,7 +1944,7 @@ function toggleYouTubeTrackInCurrentPlaylist(track, action, button) {
 
     if (trackIndex !== -1) {
       alert("Esta canción ya está en esta playlist.");
-      return;
+      return false;
     }
 
     currentPlaylist.tracks.push({
@@ -1955,25 +1955,28 @@ function toggleYouTubeTrackInCurrentPlaylist(track, action, button) {
       thumbnail: track.thumbnail
     });
 
-    button.textContent = "✓";
-    button.disabled = true;
-
   } else if (action === "remove") {
 
     if (trackIndex === -1) {
       alert("Esta canción no está en esta playlist.");
-      return;
+      return false;
     }
 
     currentPlaylist.tracks.splice(trackIndex, 1);
 
-    button.textContent = "✓";
-    button.disabled = true;
+    if (trackIndex < currentTrackIndex) {
+      currentTrackIndex--;
+    } else if (trackIndex === currentTrackIndex) {
+      currentTrackIndex = trackIndex - 1;
+    }
 
+  } else {
+    return false;
   }
 
   saveLibrary();
 
+  return true;
 }
 
 function renderLibrary() {
