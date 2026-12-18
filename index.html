@@ -1922,6 +1922,60 @@ function addYouTubeTrackToSelectedPlaylist(track, button = null) {
   return true;
 }
 
+// AÑADIR O ELIMINAR CANCIONES DE LA PLAYLIST ACTIVA
+function toggleYouTubeTrackInCurrentPlaylist(track, action, button) {
+
+  const currentPlaylist = playlists.find(
+    item => item.id === currentPlaylistId
+  );
+
+  if (!currentPlaylist) {
+    alert("Primero reproduce una canción de una playlist de tu Biblioteca.");
+    return;
+  }
+
+  const trackIndex = currentPlaylist.tracks.findIndex(
+    item =>
+      item.type === "youtube" &&
+      item.videoId === track.videoId
+  );
+
+  if (action === "add") {
+
+    if (trackIndex !== -1) {
+      alert("Esta canción ya está en esta playlist.");
+      return;
+    }
+
+    currentPlaylist.tracks.push({
+      type: "youtube",
+      videoId: track.videoId,
+      title: track.title,
+      artist: track.artist,
+      thumbnail: track.thumbnail
+    });
+
+    button.textContent = "✓";
+    button.disabled = true;
+
+  } else if (action === "remove") {
+
+    if (trackIndex === -1) {
+      alert("Esta canción no está en esta playlist.");
+      return;
+    }
+
+    currentPlaylist.tracks.splice(trackIndex, 1);
+
+    button.textContent = "✓";
+    button.disabled = true;
+
+  }
+
+  saveLibrary();
+
+}
+
 function renderLibrary() {
 
   const playlistsList = document.getElementById("playlistsList");
