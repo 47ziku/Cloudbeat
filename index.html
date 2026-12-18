@@ -732,6 +732,15 @@ body {
 
 
         <div id="youtubeResults"></div>
+        
+        <button
+  type="button"
+  id="youtubeBackToTop"
+  class="main-button"
+  style="display:none; background:#34343e; color:white; width:100%; margin-top:12px;"
+>
+  ⬆ Volver al inicio
+</button>
 
         <div id="youtubePaginationControls"
      style="display:flex; gap:8px; width:100%;">
@@ -2199,6 +2208,16 @@ document.getElementById("createPlaylistButton").addEventListener(
     const youtubeQuotaStatus = document.getElementById("youtubeQuotaStatus");
 
     const youtubeResults = document.getElementById("youtubeResults");
+    
+    const youtubeBackToTop = document.getElementById("youtubeBackToTop");
+
+youtubeBackToTop.addEventListener("click", () => {
+  document.getElementById("appMain").scrollTo({
+    top: document.getElementById("youtubeResults").offsetTop -
+         document.getElementById("appMain").offsetTop,
+    behavior: "smooth"
+  });
+});
 
     const youtubePlayer = document.getElementById("youtubePlayer");
 
