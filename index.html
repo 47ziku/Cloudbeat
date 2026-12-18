@@ -2940,6 +2940,119 @@ youtubeLoadPlaylistItems.style.display =
   }
 
 }
+
+// IMPORTAR UNA PLAYLIST COMPLETA DE YOUTUBE
+async function saveCompleteYouTubePlaylist(playlist, button) {
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "Importando...";
+
+  const importedTracks = [];
+  const savedVideoIds = new Set();
+  const usedPageTokens = new Set();
+
+  let pageToken = null;
+
+  try {
+
+    while (true) {
+
+      let url =
+        "https://cloudbeat-youtube.atziku.workers.dev/playlist-items?playlistId=" +
+        encodeURIComponent(playlist.playlistId);
+
+      if (pageToken) {
+        url += "&pageToken=" + encodeURIComponent(pageToken);
+      }
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const data = await response.json();
+
+      (data.results || []).forEach(track => {
+
+        if (
+          track.videoId &&
+          !savedVideoIds.has(track.videoId)
+        ) {
+
+          savedVideoIds.add(track.videoId);
+
+          importedTracks.push({
+            type: "youtube",
+            videoId: track.videoId,
+            title: track.title,
+            artist: track.artist,
+            thumbnail: track.thumbnail
+          });
+
+        }
+
+      });
+
+      youtubeStatus.textContent =
+        "Importando «" + playlist.title + "»: " +
+        importedTracks.length + " canciones...";
+
+      if (data.quotaUsed !== undefined) {
+        youtubeQuotaStatus.textContent =
+          "Cuota diaria: " + data.quotaUsed + " de " +
+          data.quotaLimit + " búsquedas utilizadas";
+      }
+
+      const nextToken = data.nextPageToken || null;
+
+      if (!nextToken) {
+        break;
+      }
+
+      if (usedPageTokens.has(nextToken)) {
+        throw new Error("YouTube ha repetido una página. Importación detenida.");
+      }
+
+      usedPageTokens.add(nextToken);
+      pageToken = nextToken;
+
+    }
+
+    if (importedTracks.length === 0) {
+      throw new Error("No se han encontrado canciones para importar.");
+    }
+
+    const newPlaylist = {
+      id: "playlist-" + Date.now(),
+      name: (playlist.title || "Playlist de YouTube").slice(0, 40),
+      tracks: importedTracks
+    };
+
+    playlists.push(newPlaylist);
+    selectedPlaylistId = newPlaylist.id;
+
+    saveLibrary();
+
+    button.textContent = "✓ Importada";
+
+    youtubeStatus.textContent =
+      "Playlist importada correctamente: " +
+      importedTracks.length + " canciones.";
+
+  } catch (error) {
+
+    youtubeStatus.textContent =
+      "No se pudo importar la playlist: " + error.message;
+
+    button.textContent = "＋ Biblioteca";
+    button.disabled = false;
+
+  }
+
+}
     
 // BUSCAR LISTAS DE YOUTUBE
 async function searchYouTubePlaylists(loadMore = false) {
