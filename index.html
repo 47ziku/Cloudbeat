@@ -1882,6 +1882,46 @@ if (fromPlaylist) {
 
 }
 
+function addYouTubeTrackToSelectedPlaylist(track, button = null) {
+
+  const selectedPlaylist = playlists.find(
+    item => item.id === selectedPlaylistId
+  );
+
+  if (!selectedPlaylist) {
+    alert("Primero crea o selecciona una playlist en tu Biblioteca.");
+    return false;
+  }
+
+  const alreadySaved = selectedPlaylist.tracks.some(
+    item =>
+      item.type === "youtube" &&
+      item.videoId === track.videoId
+  );
+
+  if (alreadySaved) {
+    alert("Esta canción ya está en esta playlist.");
+    return false;
+  }
+
+  selectedPlaylist.tracks.push({
+    type: "youtube",
+    videoId: track.videoId,
+    title: track.title,
+    artist: track.artist,
+    thumbnail: track.thumbnail
+  });
+
+  saveLibrary();
+
+  if (button) {
+    button.textContent = "✓";
+    button.disabled = true;
+  }
+
+  return true;
+}
+
 function renderLibrary() {
 
   const playlistsList = document.getElementById("playlistsList");
@@ -2768,7 +2808,16 @@ youtubeResults.appendChild(playAllButton);
         playYouTubeSearchTrack(index);
       });
 
-      row.append(info, play);
+      const addButton = document.createElement("button");
+addButton.textContent = "＋";
+addButton.className = "add-track-button";
+
+addButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  addYouTubeTrackToSelectedPlaylist(track, addButton);
+});
+
+row.append(info, play, addButton);
       youtubeResults.appendChild(row);
 
     });
@@ -2846,7 +2895,16 @@ newTracks.forEach((track, position) => {
     playYouTubeSearchTrack(index);
   });
 
-  row.append(info, play);
+  const addButton = document.createElement("button");
+addButton.textContent = "＋";
+addButton.className = "add-track-button";
+
+addButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  addYouTubeTrackToSelectedPlaylist(track, addButton);
+});
+
+row.append(info, play, addButton);
   youtubeResults.appendChild(row);
 
 });
