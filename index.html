@@ -2661,6 +2661,9 @@ row.style.display =
 
           "Canciones cargadas: " + youtubeResults.children.length;
           
+          youtubeBackToTop.style.display =
+  youtubeResults.children.length > 0 ? "block" : "none";
+          
           youtubeLoadMore.textContent = "Ver más canciones";
 
         youtubeLoadMore.style.display =
