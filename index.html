@@ -3086,27 +3086,6 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
   }, 350);
 });
 
-  if (event.key === "Enter") {
-
-    clearTimeout(youtubeSearchTimer);
-
-    const query = youtubeSearch.value.trim();
-
-    if (query.length >= 3 && query === youtubeLastAutoQuery) return;
-
-    if (query.length >= 3) {
-      youtubeLastAutoQuery = query;
-    }
-
-    searchYouTube();
-
-  }
-
-});
-
-    
-
-
 
 // CONTROLES DE REPRODUCCIÓN DE PLAYLISTS
 
