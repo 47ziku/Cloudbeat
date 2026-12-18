@@ -2686,69 +2686,58 @@ row.style.display =
 
           const addButton = document.createElement("button");
 
-          addButton.className = "small-button";
+addButton.className = "small-button";
+addButton.textContent = "＋";
+addButton.setAttribute("aria-label", "Añadir a playlist activa");
 
-          addButton.textContent = "＋";
+const removeButton = document.createElement("button");
 
-          addButton.setAttribute("aria-label", "Añadir a mi playlist");
+removeButton.className = "small-button";
+removeButton.textContent = "−";
+removeButton.setAttribute("aria-label", "Quitar de playlist activa");
 
-          addButton.addEventListener("click", () => {
+function updatePlaylistButtons() {
 
-            const selectedPlaylist = playlists.find(
+  const currentPlaylist = playlists.find(
+    item => item.id === currentPlaylistId
+  );
 
-              item => item.id === selectedPlaylistId
+  const alreadyAdded = currentPlaylist
+    ? currentPlaylist.tracks.some(
+        item =>
+          item.type === "youtube" &&
+          item.videoId === track.videoId
+      )
+    : false;
 
-            );
+  addButton.style.display = alreadyAdded ? "none" : "";
+  removeButton.style.display = alreadyAdded ? "" : "none";
 
-            if (!selectedPlaylist) {
+}
 
-              alert("Primero crea una playlist en tu Biblioteca.");
+addButton.addEventListener("click", () => {
 
-              return;
+  const changed = toggleYouTubeTrackInCurrentPlaylist(track, "add");
 
-            }
+  if (changed) {
+    updatePlaylistButtons();
+  }
 
-            const alreadySaved = selectedPlaylist.tracks.some(
+});
 
-              item =>
+removeButton.addEventListener("click", () => {
 
-                item.type === "youtube" &&
+  const changed = toggleYouTubeTrackInCurrentPlaylist(track, "remove");
 
-                item.videoId === track.videoId
+  if (changed) {
+    updatePlaylistButtons();
+  }
 
-            );
+});
 
-            if (alreadySaved) {
+updatePlaylistButtons();
 
-              alert("Esta canción ya está en esta playlist.");
-
-              return;
-
-            }
-
-            selectedPlaylist.tracks.push({
-
-              type: "youtube",
-
-              videoId: track.videoId,
-
-              title: track.title,
-
-              artist: track.artist,
-
-              thumbnail: track.thumbnail
-
-            });
-
-            saveLibrary();
-
-            addButton.textContent = "✓";
-
-            addButton.disabled = true;
-
-          });
-
-          row.append(image, info, play, addButton);
+row.append(image, info, play, addButton, removeButton);
 
           youtubeResults.appendChild(row)
 
