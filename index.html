@@ -2319,6 +2319,60 @@ function playPlaylistTrack(index) {
 
 }
 
+
+async function fetchYouTubeSuggestions(query) {
+  const requestId = ++youtubeSuggestionRequest;
+
+  if (query.length < 2) {
+    youtubeSuggestions.replaceChildren();
+    youtubeSuggestions.hidden = true;
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://cloudbeat-youtube.atziku.workers.dev/suggest?q=" +
+      encodeURIComponent(query)
+    );
+
+    if (!response.ok) {
+      throw new Error("Error al obtener sugerencias");
+    }
+
+    const data = await response.json();
+
+    if (requestId !== youtubeSuggestionRequest) return;
+
+    youtubeSuggestions.replaceChildren();
+
+    (data.suggestions || []).forEach(suggestion => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "youtube-suggestion";
+      button.textContent = suggestion;
+
+      button.addEventListener("click", () => {
+        youtubeSearch.value = suggestion;
+        youtubeSuggestions.replaceChildren();
+        youtubeSuggestions.hidden = true;
+      });
+
+      youtubeSuggestions.appendChild(button);
+    });
+
+    youtubeSuggestions.hidden =
+      youtubeSuggestions.children.length === 0;
+
+  } catch (error) {
+    if (requestId === youtubeSuggestionRequest) {
+      youtubeSuggestions.replaceChildren();
+      youtubeSuggestions.hidden = true;
+    }
+  }
+}
+
+
     async function searchYouTube(loadMore = false) {
 
   const query = loadMore ? youtubeCurrentQuery : youtubeSearch.value.trim();
