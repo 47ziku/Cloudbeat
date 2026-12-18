@@ -2961,19 +2961,10 @@ youtubeResults.appendChild(row);
 
 
     youtubeSearchButton.addEventListener("click", () => {
-
-  clearTimeout(youtubeSearchTimer);
-
-  const query = youtubeSearch.value.trim();
-
-  if (query.length >= 3 && query === youtubeLastAutoQuery) return;
-
-  if (query.length >= 3) {
-    youtubeLastAutoQuery = query;
-  }
-
+  clearTimeout(youtubeSuggestionTimer);
+  youtubeSuggestions.replaceChildren();
+  youtubeSuggestions.hidden = true;
   searchYouTube();
-
 });
 
     
@@ -3078,29 +3069,22 @@ youtubeFilters.querySelectorAll(".youtube-filter").forEach(button => {
 });
     
     youtubeSearch.addEventListener("input", () => {
-
-  clearTimeout(youtubeSearchTimer);
+  clearTimeout(youtubeSuggestionTimer);
 
   const query = youtubeSearch.value.trim();
 
-  if (query.length < 3) {
-    youtubeLastAutoQuery = "";
+  youtubeSuggestionRequest++;
+
+  if (query.length < 2) {
+    youtubeSuggestions.replaceChildren();
+    youtubeSuggestions.hidden = true;
     return;
   }
 
-  youtubeSearchTimer = setTimeout(() => {
-
-    if (query === youtubeLastAutoQuery) return;
-
-    youtubeLastAutoQuery = query;
-
-    searchYouTube();
-
-  }, 900);
-
+  youtubeSuggestionTimer = setTimeout(() => {
+    fetchYouTubeSuggestions(query);
+  }, 350);
 });
-
-    youtubeSearch.addEventListener("keydown", event => {
 
   if (event.key === "Enter") {
 
