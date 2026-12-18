@@ -3122,7 +3122,16 @@ async function searchYouTubePlaylists(loadMore = false) {
       artist.textContent = playlist.artist;
 
       info.append(title, artist);
-row.append(image, info);
+      const importButton = document.createElement("button");
+importButton.type = "button";
+importButton.className = "small-button";
+importButton.textContent = "＋ Biblioteca";
+
+importButton.addEventListener("click", event => {
+  event.stopPropagation();
+  saveCompleteYouTubePlaylist(playlist, importButton);
+});
+row.append(image, info, importButton);
 
 // ABRIR LISTA AL PULSAR SOBRE ELLA
 row.style.cursor = "pointer";
